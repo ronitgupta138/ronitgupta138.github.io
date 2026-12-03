@@ -1,0 +1,1 @@
+- [1] feat: enhance Cmd+K command palette with search filters
