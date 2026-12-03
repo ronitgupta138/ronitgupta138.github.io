@@ -2,3 +2,4 @@
 - [2] perf: optimize vanilla JS terminal REPL rendering loop
 - [3] ui: refine responsive CSS grid and flexbox layouts
 - [4] a11y: add comprehensive ARIA labels across interactive widgets
+- [5] feat: embed interactive 2D KD-Tree spatial query visualizer
