@@ -1,2 +1,3 @@
 - [1] feat: enhance Cmd+K command palette with search filters
 - [2] perf: optimize vanilla JS terminal REPL rendering loop
+- [3] ui: refine responsive CSS grid and flexbox layouts
