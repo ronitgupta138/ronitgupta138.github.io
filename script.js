@@ -66,6 +66,7 @@ function initTerminal() {
 <span class="term-cyan">• redisson/redisson#7397:</span>          Extended AutoCloseable on RDestroyable (try-with-resources)
 <span class="term-cyan">• redis/go-redis#4114:</span>             Bounded OpenTelemetry statement truncation (37/37 CI passed)
 <span class="term-cyan">• redis/lettuce#3956:</span>              SharedLock exclusive spin pause backoff with Java 8/9+ parity
+<span class="term-green">• valkey-io/valkey#4942 (MERGED):</span>  Removed unnecessary volatile designations in test modules (#4899)
 <span class="term-cyan">• valkey-io/valkey#4897:</span>           SENTINEL aclfile command validation in Valkey server
 <span class="term-dim">──────────────────────────────────────────────────────────────────</span>`,
 
