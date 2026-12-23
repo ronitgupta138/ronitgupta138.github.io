@@ -574,10 +574,33 @@ code {
   font-size: 0.94rem;
 }
 
-.timeline-content p:last-child {
+.timeline-content p:last-of-type {
   margin: 0;
   color: var(--muted);
   font-size: 0.94rem;
+}
+
+.pr-pills {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pr-pills a {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--dark-2);
+  background: var(--gray);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 3px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pr-pills a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 /* Portfolio Grid */
@@ -602,27 +625,61 @@ code {
 }
 
 .port-thumb {
-  height: 138px;
+  height: 146px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  padding: 16px;
-  text-align: center;
+  padding: 14px;
 }
 
-.port-thumb span {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
+.mini-win {
+  width: 100%;
+  background: rgba(10, 18, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
 }
 
-.port-thumb small {
+.mini-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--mono);
-  font-size: 0.72rem;
-  opacity: 0.85;
-  margin-top: 4px;
+  font-size: 0.68rem;
+  color: #cbd5e1;
+}
+
+.mini-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: block;
+}
+
+.mini-bar span {
+  margin-left: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-code {
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.mini-code .ok {
+  color: var(--cyan-bright);
+  font-weight: 500;
 }
 
 .thumb-navy { background: linear-gradient(135deg, #141e30, #243b55); }
