@@ -11,19 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-view="recruiter">
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="wordmark">Ronit Gupta<span class="dot">.</span></a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#lab">Systems Lab</a>
         <a href="#work">Work</a>
         <a href="#oss">Open Source</a>
         <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="View mode">
+          <button class="mode-btn active" data-mode="recruiter" type="button">Recruiter</button>
+          <button class="mode-btn" data-mode="engineer" type="button">Engineer</button>
+        </div>
         <button id="cmdTrigger" class="cmd-btn" type="button" aria-label="Open quick navigation">
-          <span>Quick Jump</span>
           <kbd>⌘K</kbd>
         </button>
         <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-outline btn-sm">Resume ↓</a>
@@ -32,47 +35,99 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- EDITORIAL BENTO HERO -->
     <section class="hero container">
-      <div class="status-pill">
-        <span class="pulse"></span>
-        <span>Batch 2027 · Open to SWE / Backend / Full-Stack Intern &amp; SDE-1</span>
+      <div class="hero-bento">
+        <div class="hero-main">
+          <div class="status-pill">
+            <span class="pulse"></span>
+            <span>Batch 2027 · Open to SWE / Backend / Full-Stack Intern &amp; SDE-1</span>
+          </div>
+
+          <h1 class="hero-title">
+            Full-Stack &amp; Backend Engineer building <em>resilient APIs</em>, lock-safe systems, and fast web products.
+          </h1>
+
+          <p class="hero-lead">
+            CSBS undergrad at Netaji Subhash Engineering College, Kolkata. I architect Java/Spring Boot &amp; TypeScript/Node.js backends, distributed concurrency controls, and high-throughput JVM search engines—with merged upstream PRs in <strong>Valkey</strong>, <strong>Ratatui</strong>, <strong>Lettuce</strong>, and <strong>Redisson</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-primary">Backend Resume ↗</a>
+            <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="btn-outline">Full-Stack Resume ↗</a>
+            <button id="copyEmailBtn" class="btn-outline" type="button">Copy Email</button>
+            <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
+            <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Live profile card">
+          <div class="aside-card">
+            <div class="aside-row">
+              <span class="mono-label">NOW</span>
+              <span class="live-clock" id="istClock">Kolkata · IST</span>
+            </div>
+            <ul class="now-list">
+              <li>Shipping <strong>MindPulse</strong> (CBT-RAG + safety guardrails)</li>
+              <li>Scaling <strong>FinFlow-Core</strong> &amp; <strong>Dine Luxe</strong></li>
+              <li>Contributing to <strong>Ratatui</strong> &amp; <strong>Valkey</strong></li>
+            </ul>
+            <div class="aside-divider"></div>
+            <div class="proof-grid">
+              <div>
+                <div class="proof-num">12+</div>
+                <div class="proof-label">Upstream PRs</div>
+              </div>
+              <div>
+                <div class="proof-num">38.4k</div>
+                <div class="proof-label">QPS KD-Tree</div>
+              </div>
+              <div>
+                <div class="proof-num">16.9k</div>
+                <div class="proof-label">QPS Vector DB</div>
+              </div>
+              <div>
+                <div class="proof-num">238+</div>
+                <div class="proof-label">GitHub Stars</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SYSTEMS & CONCURRENCY LAB -->
+    <section id="lab" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / Interactive Proof of Work</p>
+          <h2 class="section-title">Architecture &amp; Concurrency Lab</h2>
+        </div>
+        <div class="lab-tabs" role="tablist">
+          <button class="lab-tab active" data-lab="cas" type="button">FinFlow CAS Lock</button>
+          <button class="lab-tab" data-lab="redis" type="button">Dine Luxe Redis Mutex</button>
+          <button class="lab-tab" data-lab="hnsw" type="button">Vectra HNSW + SQ8</button>
+        </div>
       </div>
 
-      <h1 class="hero-title">
-        Full-Stack &amp; Backend Engineer building <em>resilient APIs</em>, low-latency data engines, and production web systems.
-      </h1>
-
-      <p class="hero-lead">
-        Computer Science &amp; Business Systems undergraduate at Netaji Subhash Engineering College, Kolkata. I design secure Spring Boot &amp; TypeScript backends, distributed concurrency controls, and high-throughput JVM search engines—and contribute upstream to <strong>Valkey</strong>, <strong>Ratatui</strong>, <strong>Lettuce</strong>, and <strong>Redisson</strong>.
-      </p>
-
-      <div class="hero-cta">
-        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-primary">Backend Resume (PDF) ↗</a>
-        <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="btn-outline">Full-Stack Resume (PDF) ↗</a>
-        <button id="copyEmailBtn" class="btn-outline" type="button" data-email="ronitgupta138@gmail.com">
-          Copy Email
-        </button>
-        <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
-        <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
-      </div>
-
-      <div class="proof-strip" aria-label="Key engineering metrics">
-        <div class="proof-item">
-          <div class="proof-num">12+</div>
-          <div class="proof-label">Merged Upstream PRs</div>
+      <div class="lab-box">
+        <div class="lab-left">
+          <div class="lab-meta" id="labMeta">Spring Boot 3.3 · PostgreSQL 16 · Atomic CAS</div>
+          <h3 id="labTitle">Double-Spend Prevention Under Concurrent Transfers</h3>
+          <p id="labDesc">
+            Click simulate to fire two simultaneous transfer requests against the same ledger balance. Only one atomic Compare-And-Swap settles; the competing request is cleanly rejected.
+          </p>
+          <div class="lab-actions">
+            <button id="runSimBtn" class="btn-primary btn-sm" type="button">Run Simulation →</button>
+            <button id="resetSimBtn" class="btn-outline btn-sm" type="button">Reset</button>
+          </div>
         </div>
-        <div class="proof-item">
-          <div class="proof-num">38,400+</div>
-          <div class="proof-label">QPS Spatial KD-Tree</div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-num">16,900+</div>
-          <div class="proof-label">QPS Vector Engine</div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-num">238+</div>
-          <div class="proof-label">GitHub Stars</div>
+        <div class="lab-console" aria-live="polite">
+          <div class="console-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="console-title" id="consoleTitle">finflow-cas-trace.log</span>
+          </div>
+          <pre id="labOutput" class="console-body">Ready. Click "Run Simulation →" to trace concurrent execution.</pre>
         </div>
       </div>
     </section>
@@ -81,7 +136,7 @@
     <section id="work" class="section container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Selected Engineering</p>
+          <p class="eyebrow">02 / Selected Engineering</p>
           <h2 class="section-title">Flagship Projects</h2>
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Filter projects by domain">
@@ -95,7 +150,7 @@
         <!-- FinFlow-Core -->
         <article class="project-card featured" data-category="fullstack">
           <div class="card-top">
-            <span class="tag tag-blue">Backend &amp; FinTech · 30★</span>
+            <span class="tag tag-blue">01 · Backend &amp; FinTech · 30★</span>
             <div class="card-links">
               <a href="https://finflow-core.onrender.com" target="_blank" rel="noopener">Live API ↗</a>
               <a href="https://github.com/ronitgupta138/FinFlow-Core" target="_blank" rel="noopener">GitHub ↗</a>
@@ -103,12 +158,15 @@
           </div>
           <h3>FinFlow-Core — Banking &amp; Offline UPI Settlement Engine</h3>
           <p>
-            Production-grade 16-endpoint banking REST API in Spring Boot 3.3.5 with Spring Security 6 stateless JWT authentication, multi-tenant data isolation, and custom JPQL spending analytics.
+            16-endpoint banking REST API in Spring Boot 3.3.5 with Spring Security 6 stateless JWT auth, multi-tenant isolation, and custom JPQL spending analytics.
           </p>
           <ul class="highlights">
             <li>Zero-trust hybrid cryptography (AES-256-GCM + RSA-OAEP) with atomic CAS double-spend protection.</li>
-            <li>33 automated JUnit 5 unit, integration &amp; concurrency tests running under Docker + GitHub Actions CI.</li>
+            <li>33 automated JUnit 5 tests running in Docker under GitHub Actions CI.</li>
           </ul>
+          <div class="eng-note">
+            <strong>Engineer Note:</strong> Stateless <code>JwtAuthenticationFilter</code> validates HMAC-SHA256 tokens per request; offline ledger sync uses deterministic idempotency keys to guarantee exactly-once settlement.
+          </div>
           <div class="tech-row">
             <span>Java 17</span><span>Spring Boot 3</span><span>Spring Security 6</span><span>PostgreSQL 16</span><span>Docker</span><span>JUnit 5</span>
           </div>
@@ -117,7 +175,7 @@
         <!-- Dine Luxe -->
         <article class="project-card" data-category="fullstack">
           <div class="card-top">
-            <span class="tag tag-emerald">Full-Stack Web · 4★</span>
+            <span class="tag tag-emerald">02 · Full-Stack Web · 4★</span>
             <div class="card-links">
               <a href="https://dine-luxe.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
               <a href="https://github.com/ronitgupta138/Dine-Luxe" target="_blank" rel="noopener">GitHub ↗</a>
@@ -128,9 +186,12 @@
             Full-stack restaurant management, digital menu, and table reservation platform built with Next.js 14 and modular Express.js REST APIs.
           </p>
           <ul class="highlights">
-            <li>Guarded concurrent table bookings using a Redis distributed mutex (<code>SET NX EX 10</code>) with an atomic Lua release script.</li>
-            <li>Strict request validation middleware and WCAG-aligned responsive UI components.</li>
+            <li>Guarded concurrent table bookings via Redis distributed mutex (<code>SET NX EX 10</code>) + Lua release script.</li>
+            <li>Strict payload validation middleware and WCAG-aligned responsive UI.</li>
           </ul>
+          <div class="eng-note">
+            <strong>Engineer Note:</strong> Lua release checks lock token ownership atomically (<code>KEYS[1] == ARGV[1]</code>) so expired workers never evict another booking’s lock.
+          </div>
           <div class="tech-row">
             <span>TypeScript</span><span>Next.js 14</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Redis</span>
           </div>
@@ -139,47 +200,53 @@
         <!-- Vectra-Core -->
         <article class="project-card" data-category="systems">
           <div class="card-top">
-            <span class="tag tag-slate">Vector Engine · 65★</span>
+            <span class="tag tag-slate">03 · Vector Engine · 65★</span>
             <div class="card-links">
               <a href="https://github.com/ronitgupta138/Vectra-Core" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
           <h3>Vectra-Core — In-Memory HNSW Vector Database</h3>
           <p>
-            High-throughput Approximate Nearest Neighbor (ANN) search engine implemented in Java 21 with Virtual Threads (Loom) and 8-bit scalar quantization (SQ8).
+            High-throughput Approximate Nearest Neighbor (ANN) search engine in Java 21 with Virtual Threads (Loom) and 8-bit scalar quantization (SQ8).
           </p>
           <ul class="highlights">
-            <li>Sustains 16,900+ QPS with sub-millisecond KNN retrieval and compact memory footprint.</li>
+            <li>Sustains 16,900+ QPS with sub-millisecond KNN retrieval.</li>
           </ul>
+          <div class="eng-note">
+            <strong>Engineer Note:</strong> SQ8 compresses float32 embeddings 4x into contiguous byte arrays, reducing GC pressure and improving L2/L3 cache locality during graph traversal.
+          </div>
           <div class="tech-row">
-            <span>Java 21 Loom</span><span>HNSW Graph</span><span>SQ8 Quantization</span><span>SIMD / Memory</span>
+            <span>Java 21 Loom</span><span>HNSW Graph</span><span>SQ8 Quantization</span>
           </div>
         </article>
 
         <!-- Bharat-Spatial-Engine -->
         <article class="project-card" data-category="systems">
           <div class="card-top">
-            <span class="tag tag-slate">Geospatial · 63★</span>
+            <span class="tag tag-slate">04 · Geospatial · 63★</span>
             <div class="card-links">
               <a href="https://github.com/ronitgupta138/Bharat-Spatial-Engine" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </div>
           <h3>Bharat-Spatial-Engine — 650k+ Settlement Proximity Engine</h3>
           <p>
-            Geospatial administrative hierarchy and nearest-neighbor query engine indexing India’s 650,000+ Census settlements using a 2D KD-Tree.
+            Geospatial hierarchy and nearest-neighbor query engine indexing India’s 650,000+ Census settlements with a 2D KD-Tree.
           </p>
           <ul class="highlights">
-            <li>Achieves 38,400+ QPS with branch-and-bound spatial pruning under Java 21 Virtual Threads.</li>
+            <li>38,400+ QPS with branch-and-bound spatial pruning under Java 21 Loom.</li>
           </ul>
+          <div class="eng-note">
+            <strong>Engineer Note:</strong> Primitive flat arrays replace boxed node objects, keeping heap overhead minimal and query p99 predictable.
+          </div>
           <div class="tech-row">
-            <span>Java 21 Loom</span><span>2D KD-Tree</span><span>Spatial Indexing</span><span>Benchmarking</span>
+            <span>Java 21 Loom</span><span>2D KD-Tree</span><span>Spatial Indexing</span>
           </div>
         </article>
 
         <!-- Aero Linux -->
         <article class="project-card" data-category="systems">
           <div class="card-top">
-            <span class="tag tag-slate">Linux &amp; Tooling · 76★</span>
+            <span class="tag tag-slate">05 · Linux &amp; Tooling · 76★</span>
             <div class="card-links">
               <a href="https://ronitgupta138.github.io/Aero-Linux/" target="_blank" rel="noopener">Site ↗</a>
               <a href="https://github.com/ronitgupta138/Aero-Linux" target="_blank" rel="noopener">GitHub ↗</a>
@@ -189,8 +256,11 @@
           <p>
             Ultra-lean Linux distribution engineered for sub-350MB idle RAM with dynamic zRAM (ZSTD compression), native GTK3 utilities, and 1-click local LLM support.
           </p>
+          <div class="eng-note">
+            <strong>Engineer Note:</strong> Custom systemd unit tuning and zRAM swap ratios keep 4GB–8GB machines responsive under container + IDE loads.
+          </div>
           <div class="tech-row">
-            <span>Python</span><span>GTK3</span><span>zRAM / ZSTD</span><span>Linux Systems</span>
+            <span>Python</span><span>GTK3</span><span>zRAM / ZSTD</span><span>Linux</span>
           </div>
         </article>
       </div>
@@ -200,7 +270,7 @@
     <section id="oss" class="section container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Public Code</p>
+          <p class="eyebrow">03 / Public Code</p>
           <h2 class="section-title">Merged Upstream Open-Source Contributions</h2>
         </div>
         <a href="https://github.com/pulls?q=is%3Apr+author%3Aronitgupta138+is%3Amerged" target="_blank" rel="noopener" class="btn-ghost">View all on GitHub ↗</a>
@@ -263,7 +333,7 @@
     <section id="stack" class="section container">
       <div class="two-col">
         <div>
-          <p class="eyebrow">Capabilities</p>
+          <p class="eyebrow">04 / Capabilities</p>
           <h2 class="section-title">Technical Stack</h2>
           <div class="stack-groups">
             <div class="stack-group">
@@ -286,7 +356,7 @@
         </div>
 
         <div>
-          <p class="eyebrow">Background</p>
+          <p class="eyebrow">05 / Background</p>
           <h2 class="section-title">Education</h2>
           <div class="edu-list">
             <div class="edu-card">
@@ -310,7 +380,6 @@
     </section>
   </main>
 
-  <!-- FOOTER / CONTACT -->
   <footer id="contact" class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -343,14 +412,15 @@
       </div>
       <input id="cmdInput" type="text" placeholder="Type a section, project, or action..." autocomplete="off" />
       <ul id="cmdList" class="cmd-list">
+        <li data-action="jump" data-target="#lab"><span>Systems &amp; Concurrency Lab</span><kbd>Section</kbd></li>
         <li data-action="jump" data-target="#work"><span>Flagship Projects</span><kbd>Section</kbd></li>
         <li data-action="jump" data-target="#oss"><span>Upstream Open Source PRs</span><kbd>Section</kbd></li>
         <li data-action="jump" data-target="#stack"><span>Technical Stack &amp; Education</span><kbd>Section</kbd></li>
+        <li data-action="mode" data-mode="engineer"><span>Switch to Engineer Mode</span><kbd>View</kbd></li>
+        <li data-action="mode" data-mode="recruiter"><span>Switch to Recruiter Mode</span><kbd>View</kbd></li>
         <li data-action="copy"><span>Copy Email (ronitgupta138@gmail.com)</span><kbd>Action</kbd></li>
         <li data-action="link" data-url="assets/Ronit_Gupta_Resume.pdf"><span>Open Backend Resume (PDF)</span><kbd>PDF</kbd></li>
-        <li data-action="link" data-url="assets/Ronit_Gupta_Web_Developer_Resume.pdf"><span>Open Full-Stack Resume (PDF)</span><kbd>PDF</kbd></li>
         <li data-action="link" data-url="https://github.com/ronitgupta138"><span>GitHub Profile</span><kbd>↗</kbd></li>
-        <li data-action="link" data-url="https://linkedin.com/in/ronitgupta138"><span>LinkedIn Profile</span><kbd>↗</kbd></li>
       </ul>
     </div>
   </div>
