@@ -262,7 +262,21 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   font-weight: 300;
   color: #dbe7f3;
   margin: 0 0 32px;
+  min-height: 1.8em;
   animation: heroRise 0.75s 0.2s ease both;
+}
+
+.typed-cursor {
+  display: inline-block;
+  color: var(--cyan-bright);
+  font-weight: 500;
+  margin-left: 2px;
+  animation: blinkCursor 0.85s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .intro-actions {
@@ -320,9 +334,26 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 .btn-cyan {
+  position: relative;
+  overflow: hidden;
   background: var(--cyan);
   color: #ffffff;
   border: 2px solid var(--cyan);
+}
+
+.btn-cyan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn-cyan:hover::after {
+  left: 130%;
 }
 
 .btn-cyan:hover {
@@ -399,10 +430,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .section-heading::after {
   content: "";
   display: block;
-  width: 54px;
+  width: 0;
   height: 3px;
   background: var(--cyan);
   margin: 14px auto 0;
+  transition: width 0.7s ease 0.15s;
+}
+
+.fade-in.visible .section-heading::after {
+  width: 54px;
 }
 
 .section-sub {
@@ -685,6 +721,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .mini-code .ok {
   color: var(--cyan-bright);
   font-weight: 500;
+}
+
+.port-card:hover .mini-code .ok::after {
+  content: " _";
+  animation: blinkCursor 0.75s step-end infinite;
 }
 
 .thumb-navy { background: linear-gradient(135deg, #141e30, #243b55); }

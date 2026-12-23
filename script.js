@@ -1,18 +1,30 @@
-// Subtle Starfield Canvas in Intro Hero
+// Interactive Constellation Canvas in Intro Hero
 const canvas = document.getElementById("starfield");
 if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const ctx = canvas.getContext("2d");
-  let w, h, stars;
+  let w, h, nodes;
+  const mouse = { x: -999, y: -999 };
+
+  canvas.parentElement.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  canvas.parentElement.addEventListener("mouseleave", () => {
+    mouse.x = -999;
+    mouse.y = -999;
+  });
 
   function resize() {
     w = canvas.width = canvas.offsetWidth;
     h = canvas.height = canvas.offsetHeight;
-    stars = Array.from({ length: 75 }, () => ({
+    const count = Math.min(75, Math.max(36, Math.floor((w * h) / 16000)));
+    nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 1.6 + 0.4,
-      vy: Math.random() * 0.28 + 0.08,
-      a: Math.random() * 0.6 + 0.2,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.6 + 0.8,
     }));
   }
   resize();
@@ -20,17 +32,81 @@ if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    stars.forEach((s) => {
-      s.y -= s.vy;
-      if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
-      ctx.fillStyle = `rgba(0, 221, 237, ${s.a})`;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (dm < 140 && dm > 1) {
+        a.x += (mouse.x - a.x) * 0.008;
+        a.y += (mouse.y - a.y) * 0.008;
+      }
+
+      ctx.fillStyle = "rgba(0, 221, 237, 0.72)";
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
       ctx.fill();
-    });
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 115) {
+          ctx.strokeStyle = `rgba(0, 183, 199, ${(1 - dist / 115) * 0.28})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
     requestAnimationFrame(draw);
   }
   draw();
+}
+
+// Typewriter Role Cycling in Hero
+const typedEl = document.getElementById("typedRole");
+if (typedEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const roles = [
+    "Full-Stack & Backend Software Engineer",
+    "Java 17 & Spring Boot 3 Architect",
+    "Open-Source Contributor (Valkey · Ratatui)",
+    "TypeScript, Next.js & Redis Builder"
+  ];
+  let rIdx = 0;
+  let cIdx = roles[0].length;
+  let deleting = false;
+
+  setTimeout(() => {
+    deleting = true;
+    (function tick() {
+      const current = roles[rIdx];
+      if (deleting) {
+        cIdx--;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          rIdx = (rIdx + 1) % roles.length;
+          setTimeout(tick, 320);
+        } else {
+          setTimeout(tick, 28);
+        }
+      } else {
+        cIdx++;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(tick, 2200);
+        } else {
+          setTimeout(tick, 48);
+        }
+      }
+    })();
+  }, 2400);
 }
 
 // Overlay Menu Toggle
