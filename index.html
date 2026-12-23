@@ -69,7 +69,7 @@
       <p class="intro-subtitle">Full-Stack &amp; Backend Software Engineer</p>
       <div class="intro-actions">
         <a href="#about-section" class="btn-cyan">Learn More</a>
-        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-outline-light">Resume (PDF) ↗</a>
+        <button id="openResumeBtn" class="btn-outline-light" type="button">Resumes (4 Tracks)</button>
       </div>
     </div>
     <a href="#about-section" class="scroll-down" aria-label="Scroll to About">
@@ -253,7 +253,10 @@
             </div>
           </div>
           <div class="port-info">
-            <h3>FinFlow-Core</h3>
+            <div class="port-title-row">
+              <h3>FinFlow-Core</h3>
+              <span class="live-badge" data-health="https://finflow-core.onrender.com/api/health">Checking</span>
+            </div>
             <p>16-endpoint banking REST API with JWT, atomic CAS &amp; 33 JUnit 5 tests.</p>
           </div>
         </article>
@@ -270,7 +273,10 @@
             </div>
           </div>
           <div class="port-info">
-            <h3>Dine Luxe</h3>
+            <div class="port-title-row">
+              <h3>Dine Luxe</h3>
+              <span class="live-badge" data-health="https://dine-luxe.vercel.app">Checking</span>
+            </div>
             <p>Full-stack restaurant OS with Redis distributed mutex &amp; Lua release.</p>
           </div>
         </article>
@@ -414,8 +420,53 @@
     </div>
   </div>
 
+  <!-- 4-Track Resume Drawer Modal -->
+  <div id="resumeModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-backdrop" id="resumeBackdrop"></div>
+    <div class="modal-card">
+      <button id="resumeClose" class="modal-close" type="button" aria-label="Close resume picker">×</button>
+      <span class="modal-tag">TAILORED RESUMES · BATCH 2027</span>
+      <h3 id="resumeTitle">Select a Role Track</h3>
+      <p>Pick the resume tailored to the role you’re hiring for (opens PDF in a new tab).</p>
+      <div class="resume-tracks">
+        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="resume-track">
+          <div>
+            <strong>Java &amp; Backend Engineer</strong>
+            <span>Spring Boot 3, Spring Security 6, PostgreSQL, Docker, JUnit 5</span>
+          </div>
+          <span class="track-arrow">PDF ↗</span>
+        </a>
+        <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="resume-track">
+          <div>
+            <strong>Full-Stack Web Developer</strong>
+            <span>TypeScript, Next.js 14, React, Node.js, Express, Redis</span>
+          </div>
+          <span class="track-arrow">PDF ↗</span>
+        </a>
+        <a href="assets/Ronit_Gupta_Data_Analytics_Resume.pdf" target="_blank" rel="noopener" class="resume-track">
+          <div>
+            <strong>Business &amp; Data Analyst</strong>
+            <span>Python (Pandas), PostgreSQL Aggregations, Excel, Automation</span>
+          </div>
+          <span class="track-arrow">PDF ↗</span>
+        </a>
+        <a href="assets/Ronit_Gupta_AI_Engineer_Resume.pdf" target="_blank" rel="noopener" class="resume-track">
+          <div>
+            <strong>AI / LLM Systems Engineer</strong>
+            <span>Hybrid RAG, Guardrails, Vector Search (HNSW), FastAPI</span>
+          </div>
+          <span class="track-arrow">PDF ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Optional: Cloudflare Web Analytics (paste your token from dash.cloudflare.com)
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
+  -->
 
   <script src="script.js"></script>
 </body>

@@ -44,6 +44,11 @@ code {
   border-radius: 3px;
 }
 
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 3px;
+}
+
 /* Top Scroll Progress Bar */
 .scroll-progress {
   position: fixed;
@@ -698,6 +703,41 @@ code {
   font-size: 1.08rem;
 }
 
+.port-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.port-title-row h3 {
+  margin: 0;
+}
+
+.live-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gray);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.live-badge.online {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.live-badge.offline {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
 .port-info p {
   margin: 0;
   color: var(--muted);
@@ -951,6 +991,49 @@ code {
 .toast.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* 4-Track Resume Drawer */
+.resume-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resume-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--gray);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.resume-track:hover {
+  border-color: var(--cyan);
+  transform: translateX(3px);
+}
+
+.resume-track strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--dark-1);
+}
+
+.resume-track span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.track-arrow {
+  font-family: var(--mono);
+  font-size: 0.78rem !important;
+  color: var(--cyan) !important;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Fade-in & Staggered Items */

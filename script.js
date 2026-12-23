@@ -277,7 +277,44 @@ document.querySelectorAll(".note-card").forEach((card) => {
 if (modalBackdrop) modalBackdrop.addEventListener("click", closeProject);
 if (modalClose) modalClose.addEventListener("click", closeProject);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal && !modal.hidden) closeProject();
+  if (e.key === "Escape") {
+    if (modal && !modal.hidden) closeProject();
+    if (resumeModal && !resumeModal.hidden) closeResume();
+  }
+});
+
+// 4-Track Resume Modal
+const resumeModal = document.getElementById("resumeModal");
+const openResumeBtn = document.getElementById("openResumeBtn");
+const resumeBackdrop = document.getElementById("resumeBackdrop");
+const resumeClose = document.getElementById("resumeClose");
+
+function openResume() {
+  if (resumeModal) resumeModal.hidden = false;
+}
+function closeResume() {
+  if (resumeModal) resumeModal.hidden = true;
+}
+
+if (openResumeBtn) openResumeBtn.addEventListener("click", openResume);
+if (resumeBackdrop) resumeBackdrop.addEventListener("click", closeResume);
+if (resumeClose) resumeClose.addEventListener("click", closeResume);
+
+// Live Deployment Status Badges (non-blocking 6s ping)
+document.querySelectorAll(".live-badge[data-health]").forEach(async (badge) => {
+  const url = badge.getAttribute("data-health");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    await fetch(url, { mode: "no-cors", signal: ctrl.signal });
+    badge.textContent = "● Live";
+    badge.classList.add("online");
+  } catch {
+    badge.textContent = "● Sleeping";
+    badge.classList.add("offline");
+  } finally {
+    clearTimeout(timer);
+  }
 });
 
 // Toast + Copy Email
