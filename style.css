@@ -44,6 +44,18 @@ code {
   border-radius: 3px;
 }
 
+/* Top Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 70;
+  background: linear-gradient(90deg, var(--cyan), var(--cyan-bright));
+  transition: width 0.08s linear;
+}
+
 /* Right-edge Dot Navigation */
 #dot-nav {
   position: fixed;
@@ -228,6 +240,7 @@ code {
   letter-spacing: 0.18em;
   color: var(--cyan-bright);
   margin: 0 0 14px;
+  animation: heroRise 0.65s ease both;
 }
 
 .intro-content h1 {
@@ -236,6 +249,7 @@ code {
   font-weight: 700;
   letter-spacing: 0.04em;
   margin: 0 0 10px;
+  animation: heroRise 0.75s 0.1s ease both;
 }
 
 .intro-subtitle {
@@ -243,6 +257,7 @@ code {
   font-weight: 300;
   color: #dbe7f3;
   margin: 0 0 32px;
+  animation: heroRise 0.75s 0.2s ease both;
 }
 
 .intro-actions {
@@ -250,6 +265,12 @@ code {
   justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
+  animation: heroRise 0.75s 0.3s ease both;
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .scroll-down {
@@ -398,6 +419,12 @@ code {
   display: grid;
   place-items: center;
   border: 3px solid var(--cyan);
+  animation: crestPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes crestPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 183, 199, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(0, 183, 199, 0); }
 }
 
 .about-copy {
@@ -629,6 +656,13 @@ code {
   font-size: 2.2rem;
   color: var(--cyan-bright);
   margin-bottom: 8px;
+  display: inline-block;
+  animation: floatPlane 3s ease-in-out infinite;
+}
+
+@keyframes floatPlane {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-4deg); }
 }
 
 .contact-copy {
@@ -763,16 +797,27 @@ code {
   flex-wrap: wrap;
 }
 
-/* Fade-in */
-.fade-in {
+/* Fade-in & Staggered Items */
+.fade-in, .stagger-item {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.fade-in.visible {
+.fade-in.visible, .stagger-item.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-kicker, .intro-content h1, .intro-subtitle, .intro-actions, .crest-badge, .paper-plane, .scroll-down span {
+    animation: none;
+  }
+  .fade-in, .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 820px) {

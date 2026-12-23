@@ -56,11 +56,17 @@ if (toggle) {
 
 overlayLinks.forEach((a) => a.addEventListener("click", closeMenu));
 
-// Dot Navigation Active Highlight
+// Top Scroll Progress Bar & Dot Navigation
+const scrollProgress = document.getElementById("scrollProgress");
 const sections = document.querySelectorAll("section[id]");
 const dotLinks = document.querySelectorAll(".dot-link");
 
 window.addEventListener("scroll", () => {
+  if (scrollProgress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
   const y = window.scrollY + window.innerHeight * 0.4;
   sections.forEach((sec) => {
     const top = sec.offsetTop;
@@ -73,8 +79,14 @@ window.addEventListener("scroll", () => {
   });
 });
 
-// Scroll Fade-in
+// Scroll Fade-in & Staggered Reveals
 const faders = document.querySelectorAll(".fade-in");
+const staggerItems = document.querySelectorAll(".service-item, .skill-col, .timeline-block, .port-card");
+staggerItems.forEach((el, idx) => {
+  el.classList.add("stagger-item");
+  el.style.transitionDelay = `${(idx % 6) * 70}ms`;
+});
+
 if ("IntersectionObserver" in window) {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -85,8 +97,25 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.12 });
   faders.forEach((f) => obs.observe(f));
+  staggerItems.forEach((s) => obs.observe(s));
 } else {
   faders.forEach((f) => f.classList.add("visible"));
+  staggerItems.forEach((s) => s.classList.add("visible"));
+}
+
+// Subtle 3D Tilt on Portfolio Cards
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".port-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const tiltX = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      const tiltY = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      card.style.transform = `perspective(700px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
 }
 
 // Project Modal Data
