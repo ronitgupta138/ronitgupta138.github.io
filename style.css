@@ -40,11 +40,17 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(16, 185, 129, 0.16), transparent 70%),
-    radial-gradient(circle at 85% 30%, rgba(5, 150, 105, 0.08), transparent 45%),
-    linear-gradient(to right, rgba(28, 44, 34, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 44, 34, 0.22) 1px, transparent 1px);
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(16, 185, 129, 0.18), transparent 70%),
+    radial-gradient(circle at 85% 30%, rgba(5, 150, 105, 0.09), transparent 45%),
+    linear-gradient(to right, rgba(28, 44, 34, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 44, 34, 0.24) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  animation: gridDrift 24s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 0 0, 56px 56px, 56px 56px; }
 }
 
 .scanlines {
@@ -231,11 +237,26 @@ kbd {
 
 /* Hero */
 .hero {
+  position: relative;
   padding: 58px 24px 48px;
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+#doomCore {
+  position: absolute;
+  top: -20px;
+  right: -40px;
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
 }
 
 .hero-bento {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.55fr 0.85fr;
   gap: 32px;
@@ -263,6 +284,12 @@ kbd {
   border-radius: 50%;
   background: var(--doom-bright);
   box-shadow: 0 0 10px var(--doom-bright);
+  animation: beacon 2s ease-in-out infinite;
+}
+
+@keyframes beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
 }
 
 .hero-title {
@@ -534,6 +561,8 @@ kbd {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -541,12 +570,44 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transform-style: preserve-3d;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease-out;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.14), transparent 65%);
+  transition: opacity 0.25s ease;
+}
+
+.project-card:hover::after {
+  opacity: 1;
 }
 
 .project-card:hover {
   border-color: var(--doom);
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.1);
+  box-shadow: 0 12px 34px rgba(16, 185, 129, 0.14);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-bg, .pulse { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .project-card.featured {
