@@ -22,10 +22,10 @@
         <span>RONIT GUPTA</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#lab">SIMULATOR</a>
         <a href="#work">ARSENAL</a>
         <a href="#oss">UPSTREAM</a>
         <a href="#stack">SPECS</a>
+        <a href="#contact">CONTACT</a>
       </nav>
       <div class="header-actions">
         <div class="mode-switch" role="group" aria-label="View mode">
@@ -102,47 +102,11 @@
       </div>
     </section>
 
-    <!-- INCURSION & CONCURRENCY SIMULATOR -->
-    <section id="lab" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">01 // TACTICAL SIMULATION</p>
-          <h2 class="section-title">Incursion &amp; Concurrency Lab</h2>
-        </div>
-        <div class="lab-tabs" role="tablist">
-          <button class="lab-tab active" data-lab="cas" type="button">FinFlow CAS Shield</button>
-          <button class="lab-tab" data-lab="redis" type="button">Dine Luxe Redis Lock</button>
-          <button class="lab-tab" data-lab="hnsw" type="button">Vectra HNSW Engine</button>
-        </div>
-      </div>
-
-      <div class="lab-box">
-        <div class="lab-left">
-          <div class="lab-meta" id="labMeta">SPRING BOOT 3.3 · POSTGRESQL 16 · ATOMIC CAS</div>
-          <h3 id="labTitle">Double-Spend Incursion Defense</h3>
-          <p id="labDesc">
-            Fire two simultaneous transfer payloads against the same ledger version. Only one atomic Compare-And-Swap settles; the rogue collision is neutralized with 409 Conflict.
-          </p>
-          <div class="lab-actions">
-            <button id="runSimBtn" class="btn-doom btn-sm" type="button">EXECUTE TRACE →</button>
-            <button id="resetSimBtn" class="btn-steel btn-sm" type="button">PURGE</button>
-          </div>
-        </div>
-        <div class="lab-console" aria-live="polite">
-          <div class="console-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="console-title" id="consoleTitle">finflow-cas-trace.log</span>
-          </div>
-          <pre id="labOutput" class="console-body">[STANDBY] Click "EXECUTE TRACE →" to run live concurrency simulation.</pre>
-        </div>
-      </div>
-    </section>
-
     <!-- FLAGSHIP ARSENAL -->
     <section id="work" class="section container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">02 // ENGINEERED SYSTEMS</p>
+          <p class="eyebrow">01 // ENGINEERED SYSTEMS</p>
           <h2 class="section-title">Flagship Arsenal</h2>
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Filter projects">
@@ -271,7 +235,7 @@
     <section id="oss" class="section container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">03 // VERIFIED MERGES</p>
+          <p class="eyebrow">02 // VERIFIED MERGES</p>
           <h2 class="section-title">Upstream Open-Source Ledger</h2>
         </div>
         <a href="https://github.com/pulls?q=is%3Apr+author%3Aronitgupta138+is%3Amerged" target="_blank" rel="noopener" class="btn-ghost">ALL MERGED PRs ↗</a>
@@ -334,7 +298,7 @@
     <section id="stack" class="section container">
       <div class="two-col">
         <div>
-          <p class="eyebrow">04 // CAPABILITIES</p>
+          <p class="eyebrow">03 // CAPABILITIES</p>
           <h2 class="section-title">Technical Arsenal</h2>
           <div class="stack-groups">
             <div class="stack-group">
@@ -357,7 +321,7 @@
         </div>
 
         <div>
-          <p class="eyebrow">05 // CREDENTIALS</p>
+          <p class="eyebrow">04 // CREDENTIALS</p>
           <h2 class="section-title">Education</h2>
           <div class="edu-list">
             <div class="edu-card">
@@ -413,7 +377,6 @@
       </div>
       <input id="cmdInput" type="text" placeholder="Enter directive, module, or action..." autocomplete="off" />
       <ul id="cmdList" class="cmd-list">
-        <li data-action="jump" data-target="#lab"><span>Incursion &amp; Concurrency Lab</span><kbd>MODULE</kbd></li>
         <li data-action="jump" data-target="#work"><span>Flagship Arsenal</span><kbd>MODULE</kbd></li>
         <li data-action="jump" data-target="#oss"><span>Upstream Open-Source Ledger</span><kbd>MODULE</kbd></li>
         <li data-action="jump" data-target="#stack"><span>Technical Arsenal &amp; Credentials</span><kbd>MODULE</kbd></li>
