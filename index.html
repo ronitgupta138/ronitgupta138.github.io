@@ -3,337 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ronit Gupta | Full-Stack &amp; Backend Engineer</title>
-  <meta name="description" content="Ronit Gupta — Full-Stack & Backend Software Engineer (Batch 2027). Java 17, Spring Boot 3, TypeScript, Next.js, Node.js, PostgreSQL, Redis. Open-source contributor to Valkey, Ratatui, Lettuce, and Redisson." />
+  <title>Ronit Gupta</title>
+  <meta name="description" content="Ronit Gupta — Full-Stack & Backend Software Engineer (Batch 2027). Java, Spring Boot, TypeScript, Next.js, PostgreSQL, Redis." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="page">
+    <header class="header">
+      <a href="#top" class="brand">Ronit Gupta</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#oss">Open Source</a>
+        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </nav>
+    </header>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="siteHeader">
-    <nav class="nav-inner" aria-label="Primary">
-      <a href="#top" class="logo" aria-label="Home">R</a>
-      <div class="nav-right">
-        <ol class="nav-links">
-          <li><a href="#about"><span>01.</span> About</a></li>
-          <li><a href="#oss"><span>02.</span> Open Source</a></li>
-          <li><a href="#projects"><span>03.</span> Work</a></li>
-          <li><a href="#contact"><span>04.</span> Contact</a></li>
-        </ol>
-        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-outline btn-sm">Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Fixed Left Social Rail -->
-  <aside class="side-rail left-rail" aria-label="Social Links">
-    <ul>
-      <li>
-        <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-      </li>
-      <li>
-        <a href="mailto:ronitgupta138@gmail.com" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </a>
-      </li>
-    </ul>
-  </aside>
-
-  <!-- Fixed Right Email Rail -->
-  <aside class="side-rail right-rail" aria-label="Email">
-    <a href="mailto:ronitgupta138@gmail.com">ronitgupta138@gmail.com</a>
-  </aside>
-
-  <main id="top" class="main-wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="hero-intro">Hi, my name is</p>
-      <h1 class="hero-name">Ronit Gupta.</h1>
-      <h2 class="hero-sub">I build resilient backends &amp; fast web systems.</h2>
-      <p class="hero-desc">
-        I’m a Computer Science &amp; Business Systems undergraduate (Batch 2027) at
-        <a href="#about" class="inline-link">Netaji Subhash Engineering College</a>, Kolkata.
-        I specialize in Java / Spring Boot microservices, TypeScript / Next.js full-stack platforms,
-        high-throughput JVM search engines, and upstream open-source contributions to
-        <a href="#oss" class="inline-link">Valkey, Ratatui, Lettuce, and Redisson</a>.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-outline">Check out my work</a>
-        <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">Full-Stack Resume ↗</a>
-      </div>
-    </section>
-
-    <!-- 01. ABOUT -->
-    <section id="about" class="section reveal">
-      <h2 class="numbered-heading"><span>01.</span> About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            Hello! I’m Ronit, a software engineer based in Kolkata who enjoys building systems that stay fast and correct under concurrency. My focus spans from designing stateless Spring Security 6 &amp; PostgreSQL banking APIs to writing Redis distributed locks and in-memory vector engines.
-          </p>
-          <p>
-            Outside of my own projects, I actively contribute bug fixes, rendering bounds guards, and concurrency improvements to major open-source ecosystems in Rust, C, and Java—with <strong>12+ merged external PRs</strong>.
-          </p>
-          <p>Here are a few technologies I’ve been working with recently:</p>
-          <ul class="skills-list">
-            <li>Java (17 / 21 LTS) &amp; Spring Boot 3</li>
-            <li>TypeScript &amp; JavaScript (ES6+)</li>
-            <li>Next.js 14 / React &amp; Node.js</li>
-            <li>PostgreSQL 16 &amp; Redis (Lua / Locks)</li>
-            <li>Docker &amp; GitHub Actions CI/CD</li>
-            <li>JUnit 5, Python &amp; Linux Systems</li>
-          </ul>
+    <main id="top">
+      <section class="hero">
+        <div class="status">
+          <span class="dot"></span>
+          <span>Batch 2027 · Kolkata, India</span>
         </div>
-        <div class="about-card">
-          <div class="edu-block">
-            <span class="mono-accent">EDUCATION</span>
-            <h3>Netaji Subhash Engineering College</h3>
-            <p>B.Tech in Computer Science &amp; Business Systems</p>
-            <p class="muted">2023 – 2027 · CGPA: 7.25 / 10.0</p>
-          </div>
-          <div class="edu-divider"></div>
-          <div class="edu-block">
-            <span class="mono-accent">HIGHLIGHTS</span>
-            <ul class="stat-list">
-              <li><strong>12+</strong> Merged Upstream OSS PRs</li>
-              <li><strong>38,400+ QPS</strong> 2D KD-Tree Spatial Engine</li>
-              <li><strong>16,900+ QPS</strong> HNSW + SQ8 Vector DB</li>
-              <li><strong>238+</strong> GitHub Stars Across Flagships</li>
-            </ul>
-          </div>
+        <h1>
+          Software engineer building <em>resilient</em> backends, distributed systems, and fast web products.
+        </h1>
+        <p class="lead">
+          CSBS undergraduate at Netaji Subhash Engineering College. I design Spring Boot &amp; TypeScript APIs, atomic concurrency controls, and high-throughput JVM search engines—and contribute upstream to <strong>Valkey</strong>, <strong>Ratatui</strong>, <strong>Lettuce</strong>, and <strong>Redisson</strong>.
+        </p>
+        <div class="links">
+          <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="pill-primary">Backend Resume ↗</a>
+          <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="pill">Full-Stack Resume ↗</a>
+          <button id="copyEmail" class="pill" type="button">ronitgupta138@gmail.com</button>
+          <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener" class="link-muted">GitHub ↗</a>
+          <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener" class="link-muted">LinkedIn ↗</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 02. OPEN SOURCE (Brittany Chiang v4 Vertical Tab Panel) -->
-    <section id="oss" class="section reveal">
-      <h2 class="numbered-heading"><span>02.</span> Upstream Open Source</h2>
-      <div class="jobs-container">
-        <div class="tab-list" role="tablist" aria-label="Open source repositories">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="ratatui" type="button">Ratatui</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="valkey" type="button">Valkey</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="lettuce" type="button">Lettuce</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="redisson" type="button">Redisson</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="nemo" type="button">Linux Mint</button>
-        </div>
-
-        <div class="tab-panels">
-          <div class="tab-panel active" id="panel-ratatui">
-            <h3>Contributor <span class="accent">@ ratatui/ratatui</span></h3>
-            <p class="range">Rust · 23.6k+ Stars · 3 Merged PRs</p>
-            <ul>
-              <li><a href="https://github.com/ratatui/ratatui/pull/2851" target="_blank" rel="noopener" class="inline-link">PR #2851</a> — Fixed table rendering to clip safely within buffer bounds.</li>
-              <li><a href="https://github.com/ratatui/ratatui/pull/2850" target="_blank" rel="noopener" class="inline-link">PR #2850</a> — Guarded <code>set_stringn</code> against out-of-area coordinates to prevent terminal panics.</li>
-              <li><a href="https://github.com/ratatui/ratatui/pull/2841" target="_blank" rel="noopener" class="inline-link">PR #2841</a> — Clipped list widget rendering strictly to buffer boundaries.</li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-valkey">
-            <h3>Contributor <span class="accent">@ valkey-io/valkey</span></h3>
-            <p class="range">C · Linux Foundation · Merged PR</p>
-            <ul>
-              <li><a href="https://github.com/valkey-io/valkey/pull/4942" target="_blank" rel="noopener" class="inline-link">PR #4942</a> — Removed unnecessary <code>volatile</code> designations in the Valkey test suite for cleaner memory semantics.</li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-lettuce">
-            <h3>Contributor <span class="accent">@ redis/lettuce</span></h3>
-            <p class="range">Java / Netty · Reactive Redis Client · Merged PR</p>
-            <ul>
-              <li><a href="https://github.com/redis/lettuce/pull/3963" target="_blank" rel="noopener" class="inline-link">PR #3963</a> — Forwarded Netty <code>ByteBuffer</code> decoding errors cleanly to queued Redis command outputs instead of silently stalling callers.</li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-redisson">
-            <h3>Contributor <span class="accent">@ redisson/redisson</span></h3>
-            <p class="range">Java · Distributed Redis Objects · 2 Merged PRs</p>
-            <ul>
-              <li><a href="https://github.com/redisson/redisson/pull/7392" target="_blank" rel="noopener" class="inline-link">PR #7392</a> — Fixed synced-slave validation logic inside <code>RTransaction</code> commit paths.</li>
-              <li><a href="https://github.com/redisson/redisson/pull/7390" target="_blank" rel="noopener" class="inline-link">PR #7390</a> — Added <code>RBatch.getMap</code> variants accepting <code>MapOptions</code>.</li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-nemo">
-            <h3>Contributor <span class="accent">@ linuxmint/nemo</span></h3>
-            <p class="range">CSS / GTK · Desktop File Manager · Merged PR</p>
-            <ul>
-              <li><a href="https://github.com/linuxmint/nemo/pull/3859" target="_blank" rel="noopener" class="inline-link">PR #3859</a> — Fixed desktop inline rename box contrast and CSS styling across dark GTK themes.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. FEATURED PROJECTS (Alternating Showcase) -->
-    <section id="projects" class="section reveal">
-      <h2 class="numbered-heading"><span>03.</span> Some Things I’ve Built</h2>
-
-      <!-- Featured 1 -->
-      <article class="featured-project">
-        <div class="project-preview">
-          <div class="preview-bar"><i></i><i></i><i></i><span>finflow-core.onrender.com</span></div>
-          <pre><code>// Atomic CAS Double-Spend Guard
-@Transactional
-public TransferReceipt settle(TransferReq req) {
-  int updated = accountRepo.debitIfVersionMatches(
-    req.fromId(), req.amount(), req.expectedVersion()
-  );
-  if (updated == 0) throw new ConflictException("409");
-  return ledgerRepo.recordIdempotent(req.key());
-}</code></pre>
-        </div>
-        <div class="project-content">
-          <p class="project-overline">Featured Project · 30★</p>
-          <h3 class="project-title">
-            <a href="https://github.com/ronitgupta138/FinFlow-Core" target="_blank" rel="noopener">FinFlow-Core</a>
-          </h3>
-          <div class="project-description">
-            <p>
-              A production-grade 16-endpoint banking REST API in Spring Boot 3.3.5 featuring Spring Security 6 stateless JWT auth, zero-trust hybrid cryptography (AES-256-GCM + RSA-OAEP), atomic CAS double-spend protection, and 33 automated JUnit 5 tests in Docker CI.
-            </p>
-          </div>
-          <ul class="project-tech">
-            <li>Java 17</li><li>Spring Boot 3</li><li>Spring Security 6</li><li>PostgreSQL 16</li><li>Docker</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/ronitgupta138/FinFlow-Core" target="_blank" rel="noopener" aria-label="FinFlow-Core GitHub">GitHub ↗</a>
-            <a href="https://finflow-core.onrender.com" target="_blank" rel="noopener" aria-label="FinFlow-Core Live API">Live API ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured 2 (Inverted) -->
-      <article class="featured-project inverted">
-        <div class="project-preview">
-          <div class="preview-bar"><i></i><i></i><i></i><span>dine-luxe.vercel.app</span></div>
-          <pre><code>// Redis Distributed Mutex + Lua Release
-const acquired = await redis.set(
-  `lock:table:${tableId}:${slot}`,
-  token, "NX", "EX", 10
-);
-if (!acquired) return res.status(409).json({
-  error: "Slot locked by concurrent booking"
-});</code></pre>
-        </div>
-        <div class="project-content">
-          <p class="project-overline">Featured Project · 4★</p>
-          <h3 class="project-title">
-            <a href="https://github.com/ronitgupta138/Dine-Luxe" target="_blank" rel="noopener">Dine Luxe</a>
-          </h3>
-          <div class="project-description">
-            <p>
-              Full-stack restaurant operating platform built with Next.js 14 and modular Express.js REST APIs. Guards concurrent table reservations using a Redis distributed mutex (<code>SET NX EX 10</code>) paired with an atomic Lua release script.
-            </p>
-          </div>
-          <ul class="project-tech">
-            <li>TypeScript</li><li>Next.js 14</li><li>Node.js</li><li>Express.js</li><li>PostgreSQL</li><li>Redis</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/ronitgupta138/Dine-Luxe" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://dine-luxe.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured 3 -->
-      <article class="featured-project">
-        <div class="project-preview">
-          <div class="preview-bar"><i></i><i></i><i></i><span>Vectra-Core · Java 21 Loom</span></div>
-          <pre><code>// HNSW + 8-Bit Scalar Quantization (SQ8)
-byte[] quantized = sq8.quantize(queryVec);
-List&lt;Neighbor&gt; topK = hnswGraph.search(
-  quantized, efSearch = 32, k = 10
-);
-// 16,900+ QPS · Sub-millisecond KNN</code></pre>
-        </div>
-        <div class="project-content">
-          <p class="project-overline">Featured Project · 65★</p>
-          <h3 class="project-title">
-            <a href="https://github.com/ronitgupta138/Vectra-Core" target="_blank" rel="noopener">Vectra-Core</a>
-          </h3>
-          <div class="project-description">
-            <p>
-              In-memory Approximate Nearest Neighbor (ANN) vector search engine built in Java 21 with Virtual Threads (Loom) and 8-bit scalar quantization (SQ8), sustaining 16,900+ QPS with sub-millisecond retrieval.
-            </p>
-          </div>
-          <ul class="project-tech">
-            <li>Java 21 Loom</li><li>HNSW Graph</li><li>SQ8 Quantization</li><li>ANN Search</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/ronitgupta138/Vectra-Core" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Other Noteworthy Projects -->
-      <div class="other-projects">
-        <h3 class="other-title">Other Noteworthy Projects</h3>
-        <div class="other-grid">
-          <article class="small-card">
-            <div class="small-top">
-              <span class="folder-icon">◈</span>
-              <a href="https://github.com/ronitgupta138/Bharat-Spatial-Engine" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <h4>Bharat-Spatial-Engine</h4>
-            <p>High-performance 2D KD-Tree proximity engine indexing India’s 650,000+ Census settlements at 38,400+ QPS under Java 21 Loom.</p>
-            <div class="small-tech"><span>Java 21</span><span>2D KD-Tree</span><span>63★</span></div>
-          </article>
-
-          <article class="small-card">
-            <div class="small-top">
-              <span class="folder-icon">◈</span>
-              <div class="small-links">
-                <a href="https://ronitgupta138.github.io/Aero-Linux/" target="_blank" rel="noopener">Site ↗</a>
-                <a href="https://github.com/ronitgupta138/Aero-Linux" target="_blank" rel="noopener">GitHub ↗</a>
+      <section id="work" class="section">
+        <div class="section-label">Selected Work</div>
+        <div class="work-list">
+          <div class="work-item open">
+            <button class="work-trigger" type="button" aria-expanded="true">
+              <div class="work-left">
+                <span class="work-title">FinFlow-Core</span>
+                <span class="work-sub">16-endpoint Spring Boot banking API &amp; offline UPI settlement engine</span>
+              </div>
+              <span class="work-meta">Java 17 · 30★</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  Built with Spring Boot 3.3.5, Spring Security 6 stateless JWT auth, PostgreSQL 16, and zero-trust hybrid cryptography (AES-256-GCM + RSA-OAEP). Prevents double-spends via atomic Compare-And-Swap updates and includes 33 JUnit 5 tests in Docker CI.
+                </p>
+                <div class="work-links">
+                  <a href="https://finflow-core.onrender.com" target="_blank" rel="noopener">Live API ↗</a>
+                  <a href="https://github.com/ronitgupta138/FinFlow-Core" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
               </div>
             </div>
-            <h4>Aero Linux OS</h4>
-            <p>Ultra-lean developer Linux distribution with sub-350MB idle RAM, dynamic zRAM (ZSTD), native GTK3 tools, and 1-click local LLMs.</p>
-            <div class="small-tech"><span>Python</span><span>GTK3</span><span>zRAM</span><span>76★</span></div>
-          </article>
+          </div>
 
-          <article class="small-card">
-            <div class="small-top">
-              <span class="folder-icon">◈</span>
-              <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener">GitHub ↗</a>
+          <div class="work-item">
+            <button class="work-trigger" type="button" aria-expanded="false">
+              <div class="work-left">
+                <span class="work-title">Dine Luxe</span>
+                <span class="work-sub">Full-stack restaurant OS with Redis distributed booking mutex</span>
+              </div>
+              <span class="work-meta">Next.js 14 · 4★</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  TypeScript + Next.js 14 frontend backed by modular Express.js REST APIs and PostgreSQL. Guards concurrent table reservations using Redis <code>SET NX EX 10</code> paired with an atomic Lua lock-release script.
+                </p>
+                <div class="work-links">
+                  <a href="https://dine-luxe.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+                  <a href="https://github.com/ronitgupta138/Dine-Luxe" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
             </div>
-            <h4>MindPulse</h4>
-            <p>AI-powered student mental health companion combining CBT-grounded hybrid RAG, Hinglish normalization, and deterministic crisis guardrails.</p>
-            <div class="small-tech"><span>RAG / LLM</span><span>TypeScript</span><span>PostgreSQL</span></div>
-          </article>
+          </div>
+
+          <div class="work-item">
+            <button class="work-trigger" type="button" aria-expanded="false">
+              <div class="work-left">
+                <span class="work-title">Vectra-Core</span>
+                <span class="work-sub">In-memory HNSW vector database with 8-bit scalar quantization</span>
+              </div>
+              <span class="work-meta">16.9k QPS · 65★</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  Approximate Nearest Neighbor (ANN) search engine in Java 21 Virtual Threads (Loom). SQ8 quantization compresses float32 vectors 4x into contiguous byte arrays for sub-millisecond KNN retrieval.
+                </p>
+                <div class="work-links">
+                  <a href="https://github.com/ronitgupta138/Vectra-Core" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <button class="work-trigger" type="button" aria-expanded="false">
+              <div class="work-left">
+                <span class="work-title">Bharat-Spatial-Engine</span>
+                <span class="work-sub">2D KD-Tree proximity engine across 650k+ Indian settlements</span>
+              </div>
+              <span class="work-meta">38.4k QPS · 63★</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  High-throughput geospatial hierarchy and nearest-neighbor query engine using flat primitive arrays and branch-and-bound spatial pruning under Java 21 Loom.
+                </p>
+                <div class="work-links">
+                  <a href="https://github.com/ronitgupta138/Bharat-Spatial-Engine" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <button class="work-trigger" type="button" aria-expanded="false">
+              <div class="work-left">
+                <span class="work-title">Aero Linux</span>
+                <span class="work-sub">Lean developer Linux distro with sub-350MB idle RAM</span>
+              </div>
+              <span class="work-meta">Python · 76★</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  Custom Linux distribution featuring dynamic zRAM (ZSTD compression), native GTK3 utilities, and 1-click local LLM tooling.
+                </p>
+                <div class="work-links">
+                  <a href="https://ronitgupta138.github.io/Aero-Linux/" target="_blank" rel="noopener">Website ↗</a>
+                  <a href="https://github.com/ronitgupta138/Aero-Linux" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <button class="work-trigger" type="button" aria-expanded="false">
+              <div class="work-left">
+                <span class="work-title">MindPulse</span>
+                <span class="work-sub">AI wellness companion with CBT-RAG &amp; deterministic crisis guardrails</span>
+              </div>
+              <span class="work-meta">RAG · 2026</span>
+            </button>
+            <div class="work-body">
+              <div class="work-inner">
+                <p>
+                  Combines hybrid BM25 + dense CBT retrieval, Hinglish query normalization, longitudinal mood analytics in PostgreSQL, and a pre-LLM deterministic crisis-escalation layer.
+                </p>
+                <div class="work-links">
+                  <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 04. CONTACT -->
-    <section id="contact" class="section contact-section reveal">
-      <p class="contact-overline">04. What’s Next?</p>
-      <h2 class="contact-title">Get In Touch</h2>
-      <p class="contact-desc">
-        I’m currently looking for Software Engineering, Backend, and Full-Stack internships or Batch 2027 SDE-1 opportunities. Whether you have an open role or just want to talk systems, my inbox is always open.
-      </p>
-      <div class="contact-actions">
-        <a href="mailto:ronitgupta138@gmail.com" class="btn-outline btn-lg">Say Hello</a>
-        <button id="copyEmailBtn" class="btn-ghost" type="button">Copy Email</button>
-      </div>
-    </section>
-  </main>
+      <section id="oss" class="section">
+        <div class="section-head">
+          <div class="section-label">Merged Open Source</div>
+          <a href="https://github.com/pulls?q=is%3Apr+author%3Aronitgupta138+is%3Amerged" target="_blank" rel="noopener" class="link-muted">All PRs ↗</a>
+        </div>
+        <div class="oss-list">
+          <div class="oss-row">
+            <div class="oss-repo">
+              <strong>ratatui/ratatui</strong>
+              <span>Buffer bounds guarding (<code>set_stringn</code>) &amp; widget clipping fixes</span>
+            </div>
+            <div class="oss-prs">
+              <a href="https://github.com/ratatui/ratatui/pull/2851" target="_blank" rel="noopener">#2851</a>
+              <a href="https://github.com/ratatui/ratatui/pull/2850" target="_blank" rel="noopener">#2850</a>
+              <a href="https://github.com/ratatui/ratatui/pull/2841" target="_blank" rel="noopener">#2841</a>
+            </div>
+          </div>
 
-  <footer class="site-footer">
-    <p>Built by Ronit Gupta · Inspired by Brittany Chiang v4 · Kolkata, India</p>
-  </footer>
+          <div class="oss-row">
+            <div class="oss-repo">
+              <strong>valkey-io/valkey</strong>
+              <span>Cleaned unnecessary <code>volatile</code> qualifiers in C test suite</span>
+            </div>
+            <div class="oss-prs">
+              <a href="https://github.com/valkey-io/valkey/pull/4942" target="_blank" rel="noopener">#4942</a>
+            </div>
+          </div>
+
+          <div class="oss-row">
+            <div class="oss-repo">
+              <strong>redis/lettuce</strong>
+              <span>Forwarded Netty <code>ByteBuffer</code> decoding errors to queued outputs</span>
+            </div>
+            <div class="oss-prs">
+              <a href="https://github.com/redis/lettuce/pull/3963" target="_blank" rel="noopener">#3963</a>
+            </div>
+          </div>
+
+          <div class="oss-row">
+            <div class="oss-repo">
+              <strong>redisson/redisson</strong>
+              <span>Synced-slave check in <code>RTransaction</code> &amp; <code>RBatch.getMap</code> overloads</span>
+            </div>
+            <div class="oss-prs">
+              <a href="https://github.com/redisson/redisson/pull/7392" target="_blank" rel="noopener">#7392</a>
+              <a href="https://github.com/redisson/redisson/pull/7390" target="_blank" rel="noopener">#7390</a>
+            </div>
+          </div>
+
+          <div class="oss-row">
+            <div class="oss-repo">
+              <strong>linuxmint/nemo</strong>
+              <span>Dark GTK theme contrast fix for desktop inline rename</span>
+            </div>
+            <div class="oss-prs">
+              <a href="https://github.com/linuxmint/nemo/pull/3859" target="_blank" rel="noopener">#3859</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Stack &amp; Education</div>
+        <div class="kv-grid">
+          <div class="kv-key">Backend</div>
+          <div class="kv-val">Java (17 / 21 LTS), Spring Boot 3, Spring Security 6, Node.js, Express.js, Python, C</div>
+
+          <div class="kv-key">Frontend</div>
+          <div class="kv-val">TypeScript, JavaScript (ES6+), React, Next.js 14, HTML5, CSS3</div>
+
+          <div class="kv-key">Data &amp; Infra</div>
+          <div class="kv-val">PostgreSQL 16, Redis (Lua / Distributed Locks), Docker, GitHub Actions CI, JUnit 5</div>
+
+          <div class="kv-key">Education</div>
+          <div class="kv-val">B.Tech CSBS, Netaji Subhash Engineering College (2023–2027, CGPA 7.25) · ISC 75% · ICSE 88.4%</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Ronit Gupta</span>
+      <div class="footer-links">
+        <a href="mailto:ronitgupta138@gmail.com">Email</a>
+        <a href="tel:+919831758256">+91 9831758256</a>
+        <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
