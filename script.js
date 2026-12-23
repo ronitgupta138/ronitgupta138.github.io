@@ -81,7 +81,7 @@ window.addEventListener("scroll", () => {
 
 // Scroll Fade-in & Staggered Reveals
 const faders = document.querySelectorAll(".fade-in");
-const staggerItems = document.querySelectorAll(".service-item, .skill-col, .timeline-block, .port-card");
+const staggerItems = document.querySelectorAll(".service-item, .skill-col, .timeline-block, .port-card, .note-card");
 staggerItems.forEach((el, idx) => {
   el.classList.add("stagger-item");
   el.style.transitionDelay = `${(idx % 6) * 70}ms`;
@@ -118,12 +118,15 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// Project Modal Data
+// Project Case-Study Data
 const projects = {
   finflow: {
     tag: "BACKEND & FINTECH · 30★",
     title: "FinFlow-Core",
     desc: "Production-grade 16-endpoint banking REST API in Spring Boot 3.3.5 featuring Spring Security 6 stateless JWT auth, zero-trust hybrid cryptography (AES-256-GCM + RSA-OAEP), atomic CAS double-spend protection, and 33 automated JUnit 5 tests in Docker CI.",
+    arch: "Client → JwtAuthenticationFilter (HMAC-SHA256) → TransferService (CAS) → PostgreSQL 16",
+    challenge: "Preventing double-spends and duplicate offline UPI settlements under concurrent retries via optimistic versioned updates + idempotency keys.",
+    bench: "33 JUnit 5 tests (unit, integration & concurrency) passing in GitHub Actions CI.",
     tech: ["Java 17", "Spring Boot 3", "Spring Security 6", "PostgreSQL 16", "Docker", "JUnit 5"],
     github: "https://github.com/ronitgupta138/FinFlow-Core",
     live: "https://finflow-core.onrender.com"
@@ -131,7 +134,10 @@ const projects = {
   dineluxe: {
     tag: "FULL-STACK WEB · 4★",
     title: "Dine Luxe",
-    desc: "Full-stack restaurant management, digital menu, and table reservation platform built with Next.js 14 and modular Express.js REST APIs. Guards concurrent table bookings via a Redis distributed mutex (SET NX EX 10) with an atomic Lua release script.",
+    desc: "Full-stack restaurant management, digital menu, and table reservation platform built with Next.js 14 and modular Express.js REST APIs.",
+    arch: "Next.js 14 UI → Express Validation Middleware → Redis SET NX EX 10 → PostgreSQL",
+    challenge: "Two diners booking the same table slot simultaneously; solved with Redis distributed mutex + atomic Lua token-verified release.",
+    bench: "Zero double-booked slots under concurrent reservation stress tests.",
     tech: ["TypeScript", "Next.js 14", "Node.js", "Express.js", "PostgreSQL", "Redis"],
     github: "https://github.com/ronitgupta138/Dine-Luxe",
     live: "https://dine-luxe.vercel.app"
@@ -139,7 +145,10 @@ const projects = {
   vectra: {
     tag: "IN-MEMORY VECTOR DB · 65★",
     title: "Vectra-Core",
-    desc: "In-memory Approximate Nearest Neighbor (ANN) vector search engine built in Java 21 with Virtual Threads (Loom) and 8-bit scalar quantization (SQ8), sustaining 16,900+ QPS with sub-millisecond KNN retrieval.",
+    desc: "In-memory Approximate Nearest Neighbor (ANN) vector search engine built in Java 21 with Virtual Threads (Loom) and 8-bit scalar quantization (SQ8).",
+    arch: "float32[768] → SQ8 Quantizer (int8) → Multi-Layer HNSW Graph → Top-K Heap",
+    challenge: "Reducing JVM GC overhead on high-dimensional vectors by packing SQ8 embeddings into contiguous byte arrays.",
+    bench: "16,900+ QPS with sub-millisecond KNN retrieval.",
     tech: ["Java 21 Loom", "HNSW Graph", "SQ8 Quantization", "ANN Search"],
     github: "https://github.com/ronitgupta138/Vectra-Core",
     live: null
@@ -147,7 +156,10 @@ const projects = {
   bharat: {
     tag: "GEOSPATIAL ENGINE · 63★",
     title: "Bharat-Spatial-Engine",
-    desc: "High-performance geospatial administrative hierarchy and proximity query engine indexing India's 650,000+ Census settlements using a 2D KD-Tree at 38,400+ QPS under Java 21 Virtual Threads.",
+    desc: "High-performance geospatial administrative hierarchy and proximity query engine indexing India's 650,000+ Census settlements using a 2D KD-Tree.",
+    arch: "Census Dataset → 2D KD-Tree Builder (Flat Arrays) → Branch-and-Bound Pruning",
+    challenge: "Avoiding object-pointer chasing across 650k nodes by storing tree coordinates in cache-friendly primitive arrays.",
+    bench: "38,400+ QPS across 650,000+ indexed settlements.",
     tech: ["Java 21 Loom", "2D KD-Tree", "Spatial Indexing", "Benchmarking"],
     github: "https://github.com/ronitgupta138/Bharat-Spatial-Engine",
     live: null
@@ -156,6 +168,9 @@ const projects = {
     tag: "LINUX DISTRIBUTION · 76★",
     title: "Aero Linux OS",
     desc: "Ultra-lean AI and developer Linux distribution engineered for sub-350MB idle RAM with dynamic zRAM (ZSTD), native GTK3 utilities, and 1-click local LLM support.",
+    arch: "Minimal Base → systemd Tuning + zRAM (ZSTD) → 45 Native GTK3 Apps",
+    challenge: "Keeping 4GB–8GB developer machines responsive under Docker and IDE workloads without swap thrashing.",
+    bench: "Sub-350MB idle RAM footprint.",
     tech: ["Python", "GTK3", "zRAM / ZSTD", "Linux Systems"],
     github: "https://github.com/ronitgupta138/Aero-Linux",
     live: "https://ronitgupta138.github.io/Aero-Linux/"
@@ -163,10 +178,46 @@ const projects = {
   mindpulse: {
     tag: "AI & CBT-RAG COMPANION",
     title: "MindPulse",
-    desc: "AI-powered student mental health companion combining hybrid CBT-grounded retrieval, Hinglish query normalization, longitudinal mood analytics, and deterministic pre-LLM crisis-detection guardrails.",
+    desc: "AI-powered student mental health companion combining hybrid CBT-grounded retrieval, Hinglish query normalization, longitudinal mood analytics, and deterministic crisis guardrails.",
+    arch: "Input → Pre-LLM Crisis Classifier (<20ms) → Hinglish Normalizer → Hybrid CBT RAG → Policy Check",
+    challenge: "Preventing LLM hallucinations and missed self-harm signals in code-mixed Hinglish queries via a deterministic pre-LLM gate.",
+    bench: "<20ms crisis guardrail latency; <150ms mood analytics API.",
     tech: ["RAG / LLM", "TypeScript", "FastAPI / Express", "PostgreSQL"],
     github: "https://github.com/ronitgupta138",
     live: null
+  }
+};
+
+const notes = {
+  cas: {
+    tag: "ENGINEERING NOTE · SPRING BOOT & POSTGRESQL",
+    title: "Preventing Double-Spends with Atomic CAS",
+    desc: "In a naive read-then-write transfer flow, two concurrent threads can read the same ₹5,000 balance and both debit it. FinFlow-Core eliminates this race by issuing a single conditional SQL update (`WHERE id = :id AND version = :ver AND balance >= :amt`). If `updatedRows == 0`, the request fails fast with `409 Conflict` while an idempotency key ensures safe client retries.",
+    arch: "UPDATE accounts SET balance = balance - ?, version = version + 1 WHERE id = ? AND version = ?",
+    challenge: "Zero lock contention for non-conflicting accounts, and deterministic 409 rejection for concurrent collisions.",
+    bench: "Verified under concurrent JUnit 5 multi-threaded transfer tests.",
+    tech: ["Java 17", "Spring Boot 3", "PostgreSQL 16", "Optimistic CAS"],
+    github: "https://github.com/ronitgupta138/FinFlow-Core"
+  },
+  lua: {
+    tag: "ENGINEERING NOTE · REDIS DISTRIBUTED LOCKS",
+    title: "Safe Lock Release with SET NX EX & Lua",
+    desc: "Acquiring a lock with `SET key token NX EX 10` is only half the problem. If Request A stalls past 10s, Redis expires its lock and Request B acquires it. If Request A later runs a plain `DEL key`, it deletes Request B's lock. Dine Luxe executes an atomic Lua script (`if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end`) so only the lock owner can release it.",
+    arch: "SET lock:table:7 token_A NX EX 10 → PostgreSQL INSERT → Lua Owner-Verified DEL",
+    challenge: "Eliminating premature lock eviction across overlapping reservation requests.",
+    bench: "Sub-2ms lock acquisition & release overhead.",
+    tech: ["Redis", "Lua", "Node.js", "Express.js"],
+    github: "https://github.com/ronitgupta138/Dine-Luxe"
+  },
+  ratatui: {
+    tag: "ENGINEERING NOTE · RUST UPSTREAM OSS",
+    title: "Guarding Terminal Buffer Bounds in Ratatui",
+    desc: "While rendering dynamic TUI tables and lists inside narrow terminal viewports, out-of-area coordinates in `set_stringn` or unclipped widget spans could trigger index panics. Across PRs #2841, #2850, and #2851, I added strict area-intersection clipping and bounds checks so widgets degrade gracefully even on 1-row terminal resizes.",
+    arch: "Widget Area ∩ Buffer Bounds → Clamped Span Iteration → Panic-Free Render",
+    challenge: "Handling edge-case zero-width and negative-offset terminal geometry without breaking existing layout tests.",
+    bench: "All 3 PRs merged upstream into ratatui/ratatui (23.6k+ stars).",
+    tech: ["Rust", "ratatui", "Terminal Buffers", "Unit Testing"],
+    github: "https://github.com/ratatui/ratatui/pull/2851"
   }
 };
 
@@ -176,15 +227,20 @@ const modalClose = document.getElementById("modalClose");
 const modalTag = document.getElementById("modalTag");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
+const modalStudy = document.getElementById("modalStudy");
 const modalTech = document.getElementById("modalTech");
 const modalLinks = document.getElementById("modalLinks");
 
-function openProject(key) {
-  const p = projects[key];
+function openModalData(p) {
   if (!p) return;
   modalTag.textContent = p.tag;
   modalTitle.textContent = p.title;
   modalDesc.textContent = p.desc;
+  modalStudy.innerHTML = `
+    <div><strong>Architecture</strong>${p.arch}</div>
+    <div><strong>Key Challenge</strong>${p.challenge}</div>
+    <div><strong>Verification</strong>${p.bench}</div>
+  `;
   modalTech.innerHTML = p.tech.map((t) => `<span>${t}</span>`).join("");
   let linksHtml = `<a href="${p.github}" target="_blank" rel="noopener" class="btn-dark">View on GitHub ↗</a>`;
   if (p.live) {
@@ -199,11 +255,21 @@ function closeProject() {
 }
 
 document.querySelectorAll(".port-card").forEach((card) => {
-  card.addEventListener("click", () => openProject(card.dataset.project));
+  card.addEventListener("click", () => openModalData(projects[card.dataset.project]));
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openProject(card.dataset.project);
+      openModalData(projects[card.dataset.project]);
+    }
+  });
+});
+
+document.querySelectorAll(".note-card").forEach((card) => {
+  card.addEventListener("click", () => openModalData(notes[card.dataset.note]));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openModalData(notes[card.dataset.note]);
     }
   });
 });
@@ -214,16 +280,49 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal && !modal.hidden) closeProject();
 });
 
-// Copy Email
+// Toast + Copy Email
+const toast = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 if (copyEmailBtn) {
   copyEmailBtn.addEventListener("click", () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText("ronitgupta138@gmail.com").then(() => {
-        const prev = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = "Copied ✓";
-        setTimeout(() => { copyEmailBtn.textContent = prev; }, 1800);
+        showToast("Copied ronitgupta138@gmail.com ✓");
       });
     }
   });
 }
+
+// Live GitHub Stars & Merged PR Counter (with static fallbacks)
+(async function hydrateGitHub() {
+  try {
+    const res = await fetch("https://api.github.com/users/ronitgupta138/repos?per_page=30");
+    if (res.ok) {
+      const repos = await res.json();
+      const map = Object.fromEntries(repos.map((r) => [r.name, r.stargazers_count]));
+      document.querySelectorAll("[data-stars]").forEach((el) => {
+        const name = el.getAttribute("data-stars");
+        if (typeof map[name] === "number") el.textContent = `${map[name]}★`;
+      });
+    }
+    const prRes = await fetch("https://api.github.com/search/issues?q=author:ronitgupta138+type:pr+is:merged");
+    if (prRes.ok) {
+      const prData = await prRes.json();
+      const ossEl = document.getElementById("ossCount");
+      if (ossEl && typeof prData.total_count === "number" && prData.total_count > 0) {
+        ossEl.textContent = `${prData.total_count}`;
+      }
+    }
+  } catch {
+    // Keep static fallbacks silently on offline/rate-limit
+  }
+})();

@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ronit Gupta | Full-Stack &amp; Backend Software Engineer</title>
   <meta name="description" content="Ronit Gupta — Full-Stack & Backend Software Engineer (Batch 2027). Java 17, Spring Boot 3, TypeScript, Next.js, Node.js, PostgreSQL, Redis. Open-source contributor to Valkey, Ratatui, Lettuce, and Redisson." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ronitgupta138.github.io/" />
+  <meta property="og:title" content="Ronit Gupta | Full-Stack &amp; Backend Software Engineer" />
+  <meta property="og:description" content="Spring Boot 3, TypeScript/Next.js, PostgreSQL, Redis, and 12+ merged upstream OSS PRs (Valkey, Ratatui, Lettuce, Redisson)." />
+  <meta property="og:image" content="https://ronitgupta138.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ronit Gupta | Full-Stack &amp; Backend Software Engineer" />
+  <meta name="twitter:description" content="Spring Boot 3, TypeScript/Next.js, PostgreSQL, Redis, and 12+ merged upstream OSS PRs." />
+  <meta name="twitter:image" content="https://ronitgupta138.github.io/assets/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +31,7 @@
       <li><a href="#skills-section" class="dot-link" data-label="Skills"><span></span></a></li>
       <li><a href="#experience-section" class="dot-link" data-label="Experience"><span></span></a></li>
       <li><a href="#portfolio-section" class="dot-link" data-label="Portfolio"><span></span></a></li>
+      <li><a href="#notes-section" class="dot-link" data-label="Notes"><span></span></a></li>
       <li><a href="#contact-section" class="dot-link" data-label="Contact"><span></span></a></li>
     </ul>
   </nav>
@@ -44,6 +54,7 @@
         <li><a href="#skills-section">Skills</a></li>
         <li><a href="#experience-section">Experience</a></li>
         <li><a href="#portfolio-section">Portfolio</a></li>
+        <li><a href="#notes-section">Engineering Notes</a></li>
         <li><a href="#contact-section">Contact</a></li>
       </ul>
     </nav>
@@ -188,7 +199,7 @@
             <span class="timeline-date">2025 – Present</span>
             <h3>Open-Source Contributor</h3>
             <p class="company">Ratatui · Valkey · Redis/Lettuce · Redisson · Linux Mint</p>
-            <p>Authored 12+ merged PRs across Rust, C, Java, and CSS—fixing buffer bounds guards (<code>set_stringn</code>), Netty <code>ByteBuffer</code> error propagation, and <code>RTransaction</code> validation.</p>
+            <p>Authored <span id="ossCount">12+</span> merged PRs across Rust, C, Java, and CSS—fixing buffer bounds guards (<code>set_stringn</code>), Netty <code>ByteBuffer</code> error propagation, and <code>RTransaction</code> validation.</p>
             <div class="pr-pills">
               <a href="https://github.com/ratatui/ratatui/pull/2851" target="_blank" rel="noopener">ratatui #2851 ↗</a>
               <a href="https://github.com/ratatui/ratatui/pull/2850" target="_blank" rel="noopener">ratatui #2850 ↗</a>
@@ -237,7 +248,7 @@
               <div class="mini-code">
                 <span class="ok">200 OK</span> · CAS ver=12→13<br/>
                 AES-256-GCM + RSA-OAEP<br/>
-                33 JUnit 5 Tests · 30★
+                33 JUnit 5 Tests · <span data-stars="FinFlow-Core">30★</span>
               </div>
             </div>
           </div>
@@ -254,7 +265,7 @@
               <div class="mini-code">
                 <span class="ok">SET NX EX 10</span> · Table #7<br/>
                 Lua Release · 0 Races<br/>
-                Next.js 14 + Express · 4★
+                Next.js 14 + Express · <span data-stars="Dine-Luxe">4★</span>
               </div>
             </div>
           </div>
@@ -271,7 +282,7 @@
               <div class="mini-code">
                 <span class="ok">16,900+ QPS</span> · KNN&lt;1ms<br/>
                 4x float32→int8 SQ8<br/>
-                Java 21 Virtual Threads · 65★
+                Java 21 Virtual Threads · <span data-stars="Vectra-Core">65★</span>
               </div>
             </div>
           </div>
@@ -288,7 +299,7 @@
               <div class="mini-code">
                 <span class="ok">38,400+ QPS</span> · 650k Nodes<br/>
                 Flat Primitive Arrays<br/>
-                Java 21 Loom · 63★
+                Java 21 Loom · <span data-stars="Bharat-Spatial-Engine">63★</span>
               </div>
             </div>
           </div>
@@ -305,7 +316,7 @@
               <div class="mini-code">
                 <span class="ok">IDLE &lt;350MB</span> · ZSTD<br/>
                 Native GTK3 Apps<br/>
-                1-Click Local LLMs · 76★
+                1-Click Local LLMs · <span data-stars="Aero-Linux">76★</span>
               </div>
             </div>
           </div>
@@ -335,7 +346,35 @@
     </div>
   </section>
 
-  <!-- 7. CONTACT -->
+  <!-- 7. ENGINEERING NOTES -->
+  <section id="notes-section" class="section light-section">
+    <div class="section-wrapper fade-in">
+      <h2 class="section-heading">Engineering Notes</h2>
+      <p class="section-sub">Short technical writeups on concurrency, database invariants, and upstream OSS fixes.</p>
+      <div class="notes-grid">
+        <article class="note-card" data-note="cas" tabindex="0" role="button">
+          <span class="note-meta">SPRING BOOT · POSTGRESQL</span>
+          <h3>Preventing Double-Spends with Atomic CAS</h3>
+          <p>Why read-modify-write balance checks fail under concurrent transfers, and how optimistic versioned updates guarantee zero lost updates.</p>
+          <span class="note-read">Read note →</span>
+        </article>
+        <article class="note-card" data-note="lua" tabindex="0" role="button">
+          <span class="note-meta">REDIS · DISTRIBUTED LOCKS</span>
+          <h3>Safe Lock Release with SET NX EX &amp; Lua</h3>
+          <p>Why plain <code>DEL</code> after a slow request can evict another worker’s lock, and how an atomic Lua token check prevents race corruption.</p>
+          <span class="note-read">Read note →</span>
+        </article>
+        <article class="note-card" data-note="ratatui" tabindex="0" role="button">
+          <span class="note-meta">RUST · UPSTREAM OSS</span>
+          <h3>Guarding Terminal Buffer Bounds in Ratatui</h3>
+          <p>Notes from fixing out-of-area coordinate panics in <code>set_stringn</code> and clipping table/list widgets across 3 merged PRs.</p>
+          <span class="note-read">Read note →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
   <section id="contact-section" class="section dark-band contact-band">
     <div class="section-wrapper fade-in">
       <div class="paper-plane">✈</div>
@@ -361,7 +400,7 @@
     <p class="copyright">© 2026 Ronit Gupta · Inspired by Brittany Chiang v2</p>
   </footer>
 
-  <!-- Project Detail Modal -->
+  <!-- Project Case-Study Modal -->
   <div id="projectModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-card">
@@ -369,10 +408,14 @@
       <span id="modalTag" class="modal-tag"></span>
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
+      <div id="modalStudy" class="modal-study"></div>
       <div id="modalTech" class="modal-tech"></div>
       <div id="modalLinks" class="modal-links"></div>
     </div>
   </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

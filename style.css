@@ -854,6 +854,105 @@ code {
   flex-wrap: wrap;
 }
 
+/* Case Study Blocks inside Modal */
+.modal-study {
+  background: var(--gray);
+  border-left: 3px solid var(--cyan);
+  padding: 12px 14px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.modal-study div + div {
+  margin-top: 8px;
+}
+
+.modal-study strong {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--dark-2);
+  text-transform: uppercase;
+  display: block;
+}
+
+/* Engineering Notes Grid */
+.notes-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.note-card {
+  background: var(--gray);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+}
+
+.note-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--cyan);
+}
+
+.note-card h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--dark-1);
+}
+
+.note-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.note-read {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--dark-2);
+  font-weight: 500;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  background: var(--dark-1);
+  color: #ffffff;
+  border: 1px solid var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 10px 16px;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Fade-in & Staggered Items */
 .fade-in, .stagger-item {
   opacity: 0;
@@ -881,7 +980,7 @@ code {
   #dot-nav {
     display: none;
   }
-  .services-grid, .skills-grid, .portfolio-grid {
+  .services-grid, .skills-grid, .portfolio-grid, .notes-grid {
     grid-template-columns: 1fr;
   }
 }
