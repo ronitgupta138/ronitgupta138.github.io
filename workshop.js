@@ -187,8 +187,8 @@
   }
   renderBuddy("cat");
 
-  // Physics state for Desk Buddy (jump + gravity + restitution + squash/stretch)
-  const buddyPhys = { y: 0, vy: 0, sx: 1, sy: 1, vsx: 0, vsy: 0 };
+  // Physics state for Desk Buddy (x slide + jump + gravity + restitution + squash/stretch)
+  const buddyPhys = { x: 0, targetX: 0, y: 0, vy: 0, sx: 1, sy: 1, vsx: 0, vsy: 0 };
   if (buddyBtn) {
     buddyBtn.addEventListener("click", () => {
       buddyPhys.vy = -440;
@@ -322,6 +322,111 @@
   }
 
   // ----------------------------------------------------------
+  // 5b. Workbench Mini-Game: "Bug Squash" (Real Gravity + Bounce)
+  // ----------------------------------------------------------
+  const gameCanvas = document.getElementById("benchGameCanvas");
+  const gameStartBtn = document.getElementById("gameStartBtn");
+  const gameScoreEl = document.getElementById("gameScore");
+  const gameCtx = gameCanvas ? gameCanvas.getContext("2d") : null;
+  let bestScore = Number(localStorage.getItem("ws_bug_best") || 0);
+  if (gameScoreEl) gameScoreEl.textContent = `SCORE: 0 · BEST: ${bestScore}`;
+
+  const game = {
+    active: false,
+    score: 0,
+    timeLeft: 30,
+    spawnTimer: 0,
+    items: [],
+    particles: [],
+  };
+
+  function syncGameCanvas() {
+    if (!gameCanvas || !scene) return;
+    gameCanvas.width = scene.clientWidth;
+    gameCanvas.height = scene.clientHeight;
+  }
+  syncGameCanvas();
+  window.addEventListener("resize", syncGameCanvas);
+
+  function updateScoreHud() {
+    if (game.score > bestScore) {
+      bestScore = game.score;
+      try { localStorage.setItem("ws_bug_best", String(bestScore)); } catch {}
+    }
+    if (gameScoreEl) {
+      gameScoreEl.textContent = `SCORE: ${game.score} · BEST: ${bestScore}`;
+    }
+    if (gameStartBtn && game.active) {
+      gameStartBtn.textContent = `■ Stop (${Math.ceil(game.timeLeft)}s)`;
+    }
+  }
+
+  function spawnBurst(x, y, label, color) {
+    game.particles.push({ x, y, vy: -55, life: 0.75, label, color });
+  }
+
+  function startStopGame() {
+    if (!scene || !gameCanvas) return;
+    syncGameCanvas();
+    if (game.active) {
+      game.active = false;
+      game.items = [];
+      buddyPhys.targetX = 0;
+      if (gameStartBtn) gameStartBtn.textContent = "▶ Bug Squash";
+      if (buddyBubble) buddyBubble.textContent = `score: ${game.score}!`;
+      return;
+    }
+    game.active = true;
+    game.score = 0;
+    game.timeLeft = 30;
+    game.spawnTimer = 0.25;
+    game.items = [];
+    game.particles = [];
+    if (buddyBubble) buddyBubble.textContent = "squash 'em!";
+    updateScoreHud();
+  }
+
+  if (gameStartBtn) {
+    gameStartBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startStopGame();
+    });
+  }
+
+  if (scene) {
+    scene.addEventListener("pointermove", (e) => {
+      if (!game.active || !buddyBtn) return;
+      const r = scene.getBoundingClientRect();
+      const maxSlide = Math.max(0, r.width - buddyBtn.offsetWidth - 48);
+      const relX = e.clientX - r.left - buddyBtn.offsetWidth * 0.5 - 18;
+      buddyPhys.targetX = Math.max(0, Math.min(maxSlide, relX));
+    });
+
+    scene.addEventListener("pointerdown", (e) => {
+      if (!game.active) return;
+      if (e.target.closest("#gameHud, #bulbRig")) return;
+      if (buddyPhys.y >= -4) {
+        buddyPhys.vy = -490;
+        buddyPhys.sx = 0.84;
+        buddyPhys.sy = 1.2;
+      }
+    });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (!game.active || !scene || !buddyBtn) return;
+    const maxSlide = Math.max(0, scene.clientWidth - buddyBtn.offsetWidth - 48);
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+      buddyPhys.targetX = Math.max(0, buddyPhys.targetX - 36);
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+      buddyPhys.targetX = Math.min(maxSlide, buddyPhys.targetX + 36);
+    } else if ((e.key === " " || e.key === "ArrowUp") && buddyPhys.y >= -4) {
+      e.preventDefault();
+      buddyPhys.vy = -490;
+    }
+  });
+
+  // ----------------------------------------------------------
   // 6. Scroll-Driven Gallery Walk + Velocity-Aware Stick Figure
   // ----------------------------------------------------------
   const walkSection = document.getElementById("builds-walk");
@@ -393,8 +498,9 @@
         bulbCord.setAttribute("d", `M60,0 Q${(60 + (hx - 60) * 0.35).toFixed(1)},${(hy * 0.45).toFixed(1)} ${hx.toFixed(1)},${(hy - 16).toFixed(1)}`);
       }
 
-      // B. Desk Buddy Gravity Bounce + Squash/Stretch
+      // B. Desk Buddy Horizontal Slide + Gravity Bounce + Squash/Stretch
       if (buddyBtn) {
+        buddyPhys.x += (buddyPhys.targetX - buddyPhys.x) * Math.min(1, dt * 15);
         if (buddyPhys.y < 0 || Math.abs(buddyPhys.vy) > 1) {
           buddyPhys.vy += 1750 * dt;
           buddyPhys.y += buddyPhys.vy * dt;
@@ -413,7 +519,152 @@
         buddyPhys.vsy = (buddyPhys.vsy + (1 - buddyPhys.sy) * 180 * dt) * Math.pow(0.02, dt);
         buddyPhys.sx += buddyPhys.vsx * dt;
         buddyPhys.sy += buddyPhys.vsy * dt;
-        buddyBtn.style.transform = `translateY(${buddyPhys.y.toFixed(1)}px) scale(${buddyPhys.sx.toFixed(3)}, ${buddyPhys.sy.toFixed(3)})`;
+        buddyBtn.style.transform = `translate(${buddyPhys.x.toFixed(1)}px, ${buddyPhys.y.toFixed(1)}px) scale(${buddyPhys.sx.toFixed(3)}, ${buddyPhys.sy.toFixed(3)})`;
+      }
+
+      // B2. Bug Squash Physics Mini-Game Tick
+      if (gameCtx && gameCanvas) {
+        gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+        if (game.active) {
+          game.timeLeft -= dt;
+          game.spawnTimer -= dt;
+          if (game.timeLeft <= 0) {
+            game.timeLeft = 0;
+            startStopGame();
+          } else {
+            updateScoreHud();
+            if (game.spawnTimer <= 0) {
+              game.spawnTimer = 0.55 + Math.random() * 0.45;
+              const roll = Math.random();
+              const kind = roll < 0.55 ? "bug" : roll < 0.84 ? "star" : "spark";
+              game.items.push({
+                kind,
+                x: 34 + Math.random() * Math.max(60, gameCanvas.width - 68),
+                y: 26,
+                vx: (Math.random() - 0.5) * 110,
+                vy: 40 + Math.random() * 50,
+                bounces: 0,
+              });
+            }
+          }
+        }
+
+        const floorY = gameCanvas.height - 28;
+        const bLeft = buddyBtn ? buddyBtn.offsetLeft + buddyPhys.x + 22 : 0;
+        const bRight = bLeft + (buddyBtn ? buddyBtn.offsetWidth - 44 : 110);
+        const bTop = buddyBtn ? buddyBtn.offsetTop + buddyPhys.y + 24 : floorY - 90;
+        const bBottom = floorY;
+
+        const bulbLen = 108 + bulbPhys.stretch;
+        const bulbX = gameCanvas.width * 0.5 + Math.sin(bulbPhys.theta) * bulbLen;
+        const bulbY = Math.cos(bulbPhys.theta) * bulbLen;
+
+        for (let i = game.items.length - 1; i >= 0; i--) {
+          const it = game.items[i];
+          it.vy += 520 * dt;
+          it.x += it.vx * dt;
+          it.y += it.vy * dt;
+
+          if (it.x < 16 || it.x > gameCanvas.width - 16) {
+            it.vx *= -0.85;
+            it.x = Math.max(16, Math.min(gameCanvas.width - 16, it.x));
+          }
+          if (it.y > floorY - 10) {
+            it.y = floorY - 10;
+            it.vy = -Math.abs(it.vy) * 0.62;
+            it.bounces++;
+            if (it.bounces > 2) {
+              game.items.splice(i, 1);
+              continue;
+            }
+          }
+
+          // Bulb zap collision
+          if (Math.hypot(it.x - bulbX, it.y - bulbY) < 28 && Math.abs(bulbPhys.omega) > 0.4) {
+            if (it.kind !== "spark") {
+              game.score += 15;
+              spawnBurst(it.x, it.y, "ZAP +15", "#eab308");
+              updateScoreHud();
+              game.items.splice(i, 1);
+              continue;
+            }
+          }
+
+          // Buddy catch/squash collision
+          if (it.x >= bLeft && it.x <= bRight && it.y >= bTop && it.y <= bBottom) {
+            if (it.kind === "bug") {
+              game.score += 5;
+              spawnBurst(it.x, it.y, "SQUASH +5", "#16a34a");
+            } else if (it.kind === "star") {
+              game.score += 10;
+              spawnBurst(it.x, it.y, "COMMIT +10", "#2563eb");
+            } else {
+              game.score = Math.max(0, game.score - 5);
+              spawnBurst(it.x, it.y, "RACE -5", "#dc2626");
+            }
+            buddyPhys.sx = 1.14;
+            buddyPhys.sy = 0.88;
+            updateScoreHud();
+            game.items.splice(i, 1);
+            continue;
+          }
+
+          // Draw hand-drawn token
+          gameCtx.save();
+          gameCtx.translate(it.x, it.y);
+          gameCtx.lineWidth = 2;
+          gameCtx.strokeStyle = "#1e2328";
+          if (it.kind === "bug") {
+            gameCtx.fillStyle = "#4ade80";
+            gameCtx.beginPath();
+            gameCtx.arc(0, 0, 9, 0, Math.PI * 2);
+            gameCtx.fill();
+            gameCtx.stroke();
+            gameCtx.beginPath();
+            gameCtx.moveTo(-11, -4); gameCtx.lineTo(11, 4);
+            gameCtx.moveTo(-11, 4); gameCtx.lineTo(11, -4);
+            gameCtx.stroke();
+          } else if (it.kind === "star") {
+            gameCtx.fillStyle = "#facc15";
+            gameCtx.beginPath();
+            gameCtx.arc(0, 0, 9, 0, Math.PI * 2);
+            gameCtx.fill();
+            gameCtx.stroke();
+            gameCtx.fillStyle = "#1e2328";
+            gameCtx.font = "bold 11px JetBrains Mono, monospace";
+            gameCtx.textAlign = "center";
+            gameCtx.textBaseline = "middle";
+            gameCtx.fillText("★", 0, 1);
+          } else {
+            gameCtx.fillStyle = "#f87171";
+            gameCtx.beginPath();
+            gameCtx.moveTo(0, -10);
+            gameCtx.lineTo(10, 8);
+            gameCtx.lineTo(-10, 8);
+            gameCtx.closePath();
+            gameCtx.fill();
+            gameCtx.stroke();
+          }
+          gameCtx.restore();
+        }
+
+        for (let i = game.particles.length - 1; i >= 0; i--) {
+          const pt = game.particles[i];
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) {
+            game.particles.splice(i, 1);
+            continue;
+          }
+          gameCtx.save();
+          gameCtx.globalAlpha = Math.min(1, pt.life * 1.6);
+          gameCtx.fillStyle = pt.color;
+          gameCtx.font = "bold 12px JetBrains Mono, monospace";
+          gameCtx.textAlign = "center";
+          gameCtx.fillText(pt.label, pt.x, pt.y);
+          gameCtx.restore();
+        }
       }
 
       // C. Rubber Duck Gravity Bounce

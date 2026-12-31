@@ -116,6 +116,11 @@
 
       <!-- Interactive Workbench Scene -->
       <div class="workbench-scene" id="workbenchScene" data-sketch="box" data-seed="101">
+        <canvas id="benchGameCanvas" class="bench-game-canvas" aria-hidden="true"></canvas>
+        <div class="game-hud" id="gameHud">
+          <button type="button" class="game-start-btn" id="gameStartBtn">▶ Bug Squash</button>
+          <span class="game-score" id="gameScore">SCORE: 0 · BEST: 0</span>
+        </div>
         <!-- Draggable Elastic Hanging Lightbulb -->
         <div class="bulb-rig" id="bulbRig" title="Drag me! Click to toggle lamp">
           <svg class="bulb-svg" viewBox="0 0 120 170" aria-hidden="true">

@@ -548,6 +548,54 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   background: radial-gradient(circle at 52% 18%, rgba(254, 240, 138, 0.55), var(--paper-card) 68%);
 }
 
+.bench-game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.game-hud {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-start-btn {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.game-start-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.game-score {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
 .bench-floor {
   position: absolute;
   left: 14px;
