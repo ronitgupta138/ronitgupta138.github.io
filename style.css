@@ -486,7 +486,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   line-height: 0.98;
   margin: 0 0 14px;
   position: relative;
-  display: inline-block;
+  display: block;
+  width: fit-content;
 }
 
 .wavy-underline {
@@ -697,6 +698,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 .walk-header {
+  width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
