@@ -104,18 +104,22 @@
         </div>
       </div>
 
-      <!-- Taped Polaroid Portrait -->
-      <div class="polaroid-wrap">
-        <figure class="polaroid-card" data-sketch="box" data-seed="101">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="polaroid-frame">
-            <img src="assets/ronit.jpg" alt="Ronit Gupta" width="460" height="460" />
+      <!-- Interactive Hand-Drawn Architecture Sketch -->
+      <div class="arch-sketch-card" id="archSketchCard" data-sketch="box" data-seed="101">
+        <div class="arch-top">
+          <div class="arch-tabs" role="tablist" aria-label="System architecture diagrams">
+            <button type="button" class="arch-tab active" data-arch="cas" role="tab" aria-selected="true">CAS Transfer</button>
+            <button type="button" class="arch-tab" data-arch="lua" role="tab" aria-selected="false">Redis Lua</button>
+            <button type="button" class="arch-tab" data-arch="hnsw" role="tab" aria-selected="false">HNSW Loom</button>
           </div>
-          <figcaption class="polaroid-caption">
-            <span class="polaroid-name">Ronit Gupta · NSEC ’27</span>
-            <span class="polaroid-meta">Kolkata, IN · Open to SDE-1 &amp; Internships</span>
-          </figcaption>
-        </figure>
+          <button type="button" class="arch-sim-btn" id="archSimBtn">⚡ Simulate</button>
+        </div>
+
+        <svg class="arch-svg" id="archSvg" viewBox="0 0 460 172" aria-label="Interactive system architecture diagram"></svg>
+
+        <div class="arch-note" id="archNote">
+          <strong>FinFlow-Core:</strong> <code>WHERE id = ? AND version = ?</code> blocks concurrent double-spends with <code>409 Conflict</code>.
+        </div>
       </div>
     </div>
 

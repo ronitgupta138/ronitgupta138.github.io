@@ -125,7 +125,163 @@
   drawAllSketches();
 
   // ----------------------------------------------------------
-  // 2. Damped Torsional Pendulum Physics on Wall Plaques
+  // 2. Interactive Hand-Drawn Architecture Sketch + Packet Flow
+  // ----------------------------------------------------------
+  const archSvg = document.getElementById("archSvg");
+  const archNote = document.getElementById("archNote");
+  const archSimBtn = document.getElementById("archSimBtn");
+  const archTabs = document.querySelectorAll(".arch-tab[data-arch]");
+
+  const archData = {
+    cas: {
+      summary: "<strong>FinFlow-Core:</strong> <code>WHERE id = ? AND version = ?</code> blocks concurrent double-spends with <code>409 Conflict</code>.",
+      guardIdx: 2,
+      guardLabel: "409 CAS BLOCKED",
+      nodes: [
+        { x: 14, y: 26, w: 92, h: 52, title: "Client", sub: "POST /transfer", note: "<strong>Client:</strong> Sends transfer payload + <code>Idempotency-Key</code> header to prevent duplicate retries." },
+        { x: 128, y: 26, w: 94, h: 52, title: "JWT Filter", sub: "HMAC-SHA256", note: "<strong>Spring Security 6:</strong> Stateless JWT verification extracts principal without DB session state." },
+        { x: 244, y: 26, w: 96, h: 52, title: "CAS Guard", sub: "ver=12 → 13", note: "<strong>Optimistic CAS:</strong> Single atomic SQL update checks <code>version = :ver AND balance >= :amt</code>." },
+        { x: 362, y: 26, w: 84, h: 52, title: "Postgres", sub: "ACID Commit", note: "<strong>PostgreSQL 16:</strong> Only 1 concurrent thread commits; loser receives <code>updatedRows == 0 → 409</code>." },
+      ],
+    },
+    lua: {
+      summary: "<strong>Dine Luxe:</strong> <code>SET NX EX 10</code> + atomic Lua token check guarantees 0 double-booked tables.",
+      guardIdx: 2,
+      guardLabel: "LUA OWNER CHECK",
+      nodes: [
+        { x: 14, y: 26, w: 92, h: 52, title: "Next.js 14", sub: "Book Table #7", note: "<strong>Next.js 14 UI:</strong> Two diners click Book on Table #7 at the exact same millisecond." },
+        { x: 128, y: 26, w: 94, h: 52, title: "Redis Mutex", sub: "SET NX EX 10", note: "<strong>Redis Lock:</strong> Only Request A acquires <code>lock:table:7 = token_A</code> with 10s TTL." },
+        { x: 244, y: 26, w: 96, h: 52, title: "Lua Script", sub: "GET == ARGV[1]", note: "<strong>Atomic Lua Release:</strong> Prevents slow Request A from deleting Request B's newer lock." },
+        { x: 362, y: 26, w: 84, h: 52, title: "Postgres", sub: "0 Races", note: "<strong>Reservation DB:</strong> Verified under concurrent booking stress tests with zero double-bookings." },
+      ],
+    },
+    hnsw: {
+      summary: "<strong>Vectra-Core:</strong> Java 21 Virtual Threads + SQ8 quantization sustain <code>16,900+ QPS</code> in-memory.",
+      guardIdx: 2,
+      guardLabel: "KNN <1ms HIT",
+      nodes: [
+        { x: 14, y: 26, w: 92, h: 52, title: "Query", sub: "float32[768]", note: "<strong>Vector Query:</strong> High-dimensional embedding incoming over Java 21 Virtual Threads (Loom)." },
+        { x: 128, y: 26, w: 94, h: 52, title: "SQ8 Pack", sub: "4x int8 Comp", note: "<strong>Scalar Quantization:</strong> Compresses float32 vectors 4x into contiguous int8 arrays to cut GC pressure." },
+        { x: 244, y: 26, w: 96, h: 52, title: "HNSW Graph", sub: "Multi-Layer", note: "<strong>HNSW Index:</strong> Greedy upper-layer descent + bounded beam search in sub-millisecond latency." },
+        { x: 362, y: 26, w: 84, h: 52, title: "Top-K", sub: "16,900+ QPS", note: "<strong>Top-K Heap:</strong> Returns nearest neighbors in <code>&lt;1ms</code> p99 across concurrent Loom fibers." },
+      ],
+    },
+  };
+
+  let currentArch = "cas";
+  const packets = [];
+
+  function renderArch(key) {
+    if (!archSvg) return;
+    currentArch = key;
+    const spec = archData[key] || archData.cas;
+    if (archNote) archNote.innerHTML = spec.summary;
+
+    const ns = "http://www.w3.org/2000/svg";
+    archSvg.innerHTML = "";
+
+    // Connector arrows + return feedback loop
+    for (let i = 0; i < spec.nodes.length - 1; i++) {
+      const a = spec.nodes[i];
+      const b = spec.nodes[i + 1];
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      const x2 = b.x;
+      const line = document.createElementNS(ns, "path");
+      line.setAttribute("d", `M ${x1},${y1} L ${x2 - 6},${y1}`);
+      line.setAttribute("stroke", "var(--ink)");
+      line.setAttribute("stroke-width", "2");
+      line.setAttribute("stroke-dasharray", "5 4");
+      line.setAttribute("fill", "none");
+      archSvg.appendChild(line);
+
+      const arrow = document.createElementNS(ns, "polygon");
+      arrow.setAttribute("points", `${x2 - 7},${y1 - 4} ${x2},${y1} ${x2 - 7},${y1 + 4}`);
+      arrow.setAttribute("fill", "var(--ink)");
+      archSvg.appendChild(arrow);
+    }
+
+    // Return status track along bottom
+    const track = document.createElementNS(ns, "path");
+    track.setAttribute("d", "M 404,78 L 404,132 L 60,132 L 60,84");
+    track.setAttribute("stroke", "var(--blueprint)");
+    track.setAttribute("stroke-width", "1.6");
+    track.setAttribute("stroke-dasharray", "4 4");
+    track.setAttribute("fill", "none");
+    track.setAttribute("opacity", "0.65");
+    archSvg.appendChild(track);
+
+    const statusBadge = document.createElementNS(ns, "text");
+    statusBadge.setAttribute("id", "archStatusText");
+    statusBadge.setAttribute("x", "232");
+    statusBadge.setAttribute("y", "156");
+    statusBadge.setAttribute("text-anchor", "middle");
+    statusBadge.setAttribute("font-family", "JetBrains Mono, monospace");
+    statusBadge.setAttribute("font-size", "11");
+    statusBadge.setAttribute("font-weight", "600");
+    statusBadge.setAttribute("fill", "var(--blueprint)");
+    statusBadge.textContent = "Click any node or hit ⚡ Simulate";
+    archSvg.appendChild(statusBadge);
+
+    // Draw nodes
+    spec.nodes.forEach((n) => {
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "arch-node");
+      g.innerHTML = `
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2" />
+        <text x="${n.x + n.w / 2}" y="${n.y + 22}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--ink)">${n.title}</text>
+        <text x="${n.x + n.w / 2}" y="${n.y + 39}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent)">${n.sub}</text>
+      `;
+      g.addEventListener("click", () => {
+        archSvg.querySelectorAll(".arch-node").forEach((el) => el.classList.remove("selected"));
+        g.classList.add("selected");
+        if (archNote) archNote.innerHTML = n.note;
+      });
+      archSvg.appendChild(g);
+    });
+
+    // Packet layer
+    const pLayer = document.createElementNS(ns, "g");
+    pLayer.setAttribute("id", "archPackets");
+    archSvg.appendChild(pLayer);
+  }
+
+  function simulateArchTraffic() {
+    const spec = archData[currentArch];
+    if (!spec || !archSvg) return;
+    packets.push({ t: 0, speed: 0.42, color: "#16a34a", blocked: false });
+    packets.push({ t: -0.18, speed: 0.44, color: "#dc2626", blocked: true });
+    const statusEl = document.getElementById("archStatusText");
+    if (statusEl) {
+      statusEl.textContent = `2 concurrent requests → ${spec.guardLabel}`;
+      statusEl.setAttribute("fill", "var(--accent)");
+    }
+  }
+
+  archTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      archTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      packets.length = 0;
+      renderArch(tab.getAttribute("data-arch"));
+      simulateArchTraffic();
+    });
+  });
+
+  if (archSimBtn) {
+    archSimBtn.addEventListener("click", simulateArchTraffic);
+  }
+  renderArch("cas");
+  if (!reducedMotion) {
+    setTimeout(simulateArchTraffic, 650);
+  }
+
+  // ----------------------------------------------------------
+  // 3. Damped Torsional Pendulum Physics on Wall Plaques
   // ----------------------------------------------------------
   const plaqueStates = [...document.querySelectorAll(".plaque-card")].map((el, i) => {
     const restAngle = el.classList.contains("tilt-left") ? -1.3 : 1.2;
@@ -212,6 +368,33 @@
     (function physicsTick(now) {
       const dt = Math.min(0.033, (now - lastT) / 1000);
       lastT = now;
+
+      // Arch Diagram Packet Simulation
+      const pLayer = document.getElementById("archPackets");
+      if (pLayer && packets.length) {
+        pLayer.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const pk = packets[i];
+          pk.t += pk.speed * dt;
+          if (pk.t < 0) continue;
+          const stopAt = pk.blocked ? 0.62 : 1.0;
+          if (pk.t >= stopAt) {
+            packets.splice(i, 1);
+            continue;
+          }
+          const px = 60 + pk.t * 344;
+          const py = 52;
+          const dot = document.createElementNS(ns, "circle");
+          dot.setAttribute("cx", px.toFixed(1));
+          dot.setAttribute("cy", py.toFixed(1));
+          dot.setAttribute("r", "5.5");
+          dot.setAttribute("fill", pk.color);
+          dot.setAttribute("stroke", "#ffffff");
+          dot.setAttribute("stroke-width", "1.5");
+          pLayer.appendChild(dot);
+        }
+      }
 
       // Rubber Duck Gravity Bounce
       if (duckProp && (duckPhys.y < 0 || Math.abs(duckPhys.vy) > 1)) {

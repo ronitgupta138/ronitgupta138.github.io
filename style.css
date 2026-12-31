@@ -530,76 +530,100 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   gap: 12px;
 }
 
-/* Taped Polaroid Portrait */
-.polaroid-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.polaroid-card {
-  position: relative;
-  margin: 0;
-  width: min(330px, 100%);
+/* Interactive Hand-Drawn Architecture Sketch Card */
+.arch-sketch-card {
   background: var(--paper-card);
-  padding: 16px 16px 20px;
-  border-radius: 4px;
-  box-shadow: 7px 7px 0 rgba(30, 35, 40, 0.16);
-  transform: rotate(-1.5deg);
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+  border-radius: 6px;
+  padding: 16px 18px;
+  box-shadow: 6px 6px 0 rgba(30, 35, 40, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.polaroid-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-  box-shadow: 9px 9px 0 var(--ink);
+.arch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed rgba(30, 35, 40, 0.2);
 }
 
-.polaroid-tape {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(2.5deg);
-  width: 96px;
-  height: 24px;
-  background: var(--tape);
-  border: 1.5px solid var(--tape-edge);
-  opacity: 0.92;
-  z-index: 3;
+.arch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.polaroid-frame {
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  overflow: hidden;
-  background: #e5e7eb;
-  aspect-ratio: 1 / 1;
-}
-
-.polaroid-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.polaroid-caption {
-  padding-top: 12px;
-  text-align: center;
-}
-
-.polaroid-name {
-  display: block;
-  font-family: var(--hand);
-  font-size: 1.65rem;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-.polaroid-meta {
-  display: block;
-  margin-top: 4px;
+.arch-tab {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.arch-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.arch-sim-btn {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.arch-sim-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arch-node {
+  cursor: pointer;
+}
+
+.arch-node rect {
+  transition: fill 0.15s ease;
+}
+
+.arch-node:hover rect,
+.arch-node.selected rect {
+  fill: var(--tape);
+}
+
+.arch-note {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
   color: var(--ink-muted);
+  background: var(--paper-alt);
+  border: 1.5px dashed rgba(30, 35, 40, 0.28);
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.arch-note strong {
+  color: var(--ink);
 }
 
 /* Marquee Ticker */
