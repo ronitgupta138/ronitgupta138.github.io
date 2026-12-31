@@ -179,33 +179,7 @@ if ("IntersectionObserver" in window) {
   staggerItems.forEach((s) => s.classList.add("visible"));
 }
 
-// Interactive 3D Perspective Tilt & Glare on Cards
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const tiltTargets = [
-    { selector: ".port-card", maxTilt: 9, lift: -6 },
-    { selector: ".service-item", maxTilt: 8, lift: -4 },
-    { selector: ".skill-col", maxTilt: 7, lift: -4 },
-    { selector: ".note-card", maxTilt: 7, lift: -4 },
-  ];
-
-  tiltTargets.forEach(({ selector, maxTilt, lift }) => {
-    document.querySelectorAll(selector).forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        const tiltX = (py - 0.5) * -maxTilt * 2;
-        const tiltY = (px - 0.5) * maxTilt * 2;
-        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-        card.style.transform = `perspective(850px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(${lift}px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  });
-}
+// Workshop cards use CSS hand-drawn hover lift & plaque straightening (no conflicting 3D tilt)
 
 // Project Case-Study Data
 const projects = {

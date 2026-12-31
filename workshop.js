@@ -79,6 +79,16 @@
   }
 
   window.addEventListener("load", drawAllSketches);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawAllSketches);
+  }
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawAllSketches, 80);
+    });
+    document.querySelectorAll("[data-sketch]").forEach((el) => ro.observe(el));
+  }
   let resizeTimer = null;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
@@ -275,11 +285,12 @@
     }
 
     const rect = walkSection.getBoundingClientRect();
-    const totalScrollable = walkSection.offsetHeight - window.innerHeight;
+    const stickyTop = 60;
+    const totalScrollable = walkSection.offsetHeight - window.innerHeight + stickyTop;
     if (totalScrollable <= 0) return;
 
-    const progress = Math.max(0, Math.min(1, -rect.top / totalScrollable));
-    const maxShift = Math.max(0, walkTrack.scrollWidth - walkViewport.clientWidth + 44);
+    const progress = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalScrollable));
+    const maxShift = Math.max(0, walkTrack.scrollWidth - walkViewport.clientWidth);
     walkTrack.style.transform = `translateX(${(-progress * maxShift).toFixed(1)}px)`;
 
     if (walkGuide) {
@@ -301,6 +312,11 @@
   const pawCursor = document.getElementById("pawCursor");
   const togglePawBtn = document.getElementById("togglePawBtn");
   let pawEnabled = !reducedMotion && window.matchMedia("(pointer: fine)").matches;
+  document.body.classList.toggle("paw-enabled", pawEnabled);
+  if (togglePawBtn) {
+    togglePawBtn.classList.toggle("active", pawEnabled);
+    togglePawBtn.textContent = `Paw Trail: ${pawEnabled ? "On" : "Off"}`;
+  }
   const pawSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="7" r="2.2"/><circle cx="12" cy="5.5" r="2.2"/><circle cx="17" cy="7" r="2.2"/><path d="M12 10c-3.2 0-5.5 2.4-5.5 5 0 1.8 1.5 3.2 3.2 3.2.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.2-1.4 3.2-3.2 0-2.6-2.3-5-5.5-5z"/></svg>`;
 
   if (pawCursor) {

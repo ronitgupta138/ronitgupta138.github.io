@@ -95,7 +95,7 @@ body {
   background-color: var(--paper);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Paper Textures */
@@ -695,14 +695,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 @media (min-width: 960px) {
   .ws-walk-section {
-    height: 300vh;
+    height: 280vh;
     padding: 0;
   }
 
   .ws-walk-sticky {
     position: sticky;
-    top: 64px;
-    height: calc(100vh - 64px);
+    top: 60px;
+    height: calc(100vh - 60px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -712,7 +712,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .walk-viewport {
   overflow: hidden;
-  padding: 14px 22px 26px;
+  padding: 12px 44px 20px 22px;
 }
 
 .walk-track {
