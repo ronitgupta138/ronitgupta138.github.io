@@ -125,23 +125,7 @@
   drawAllSketches();
 
   // ----------------------------------------------------------
-  // 2. Copy ASCII Portrait Button
-  // ----------------------------------------------------------
-  const copyAsciiBtn = document.getElementById("copyAsciiBtn");
-  const asciiArt = document.getElementById("asciiArt");
-  if (copyAsciiBtn && asciiArt) {
-    copyAsciiBtn.addEventListener("click", () => {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(asciiArt.textContent).then(() => {
-          copyAsciiBtn.textContent = "Copied ✓";
-          setTimeout(() => { copyAsciiBtn.textContent = "Copy"; }, 1800);
-        });
-      }
-    });
-  }
-
-  // ----------------------------------------------------------
-  // 3. Damped Torsional Pendulum Physics on Wall Plaques
+  // 2. Damped Torsional Pendulum Physics on Wall Plaques
   // ----------------------------------------------------------
   const plaqueStates = [...document.querySelectorAll(".plaque-card")].map((el, i) => {
     const restAngle = el.classList.contains("tilt-left") ? -1.3 : 1.2;

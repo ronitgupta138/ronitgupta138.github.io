@@ -530,59 +530,76 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   gap: 12px;
 }
 
-/* ASCII Portrait Card */
-.ascii-portrait-card {
-  background: var(--paper-card);
-  border-radius: 6px;
-  padding: 14px 16px 16px;
-  box-shadow: 6px 6px 0 rgba(30, 35, 40, 0.14);
-  overflow: hidden;
+/* Taped Polaroid Portrait */
+.polaroid-wrap {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
 }
 
-.ascii-bar {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 2px dashed rgba(30, 35, 40, 0.22);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.ascii-copy-btn {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  background: var(--tape);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.ascii-copy-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.ascii-art {
+.polaroid-card {
+  position: relative;
   margin: 0;
-  font-family: var(--mono);
-  font-size: clamp(6px, 0.92vw, 9.6px);
-  line-height: 1.08;
-  letter-spacing: 0.04em;
+  width: min(330px, 100%);
+  background: var(--paper-card);
+  padding: 16px 16px 20px;
+  border-radius: 4px;
+  box-shadow: 7px 7px 0 rgba(30, 35, 40, 0.16);
+  transform: rotate(-1.5deg);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2.5deg);
+  width: 96px;
+  height: 24px;
+  background: var(--tape);
+  border: 1.5px solid var(--tape-edge);
+  opacity: 0.92;
+  z-index: 3;
+}
+
+.polaroid-frame {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #e5e7eb;
+  aspect-ratio: 1 / 1;
+}
+
+.polaroid-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  padding-top: 12px;
+  text-align: center;
+}
+
+.polaroid-name {
+  display: block;
+  font-family: var(--hand);
+  font-size: 1.65rem;
+  line-height: 1.1;
   color: var(--ink);
-  white-space: pre;
-  user-select: text;
+}
+
+.polaroid-meta {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
 }
 
 /* Marquee Ticker */
