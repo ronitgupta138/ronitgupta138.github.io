@@ -432,21 +432,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 1. HERO WORKBENCH */
-.ws-hero {
-  padding-top: 46px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: 36px;
-  align-items: center;
-  padding-bottom: 44px;
-}
-
+/* Hero Entrance Choreography */
 .stamp-eyebrow {
   display: inline-block;
   font-family: var(--mono);
@@ -460,6 +449,35 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   transform: rotate(-2deg);
   box-shadow: 2px 2px 0 var(--ink);
   margin-bottom: 14px;
+  animation: stampSlam 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stampSlam {
+  from { opacity: 0; transform: scale(1.35) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+
+.wavy-underline path {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: drawStroke 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 1. HERO WORKBENCH */
+.ws-hero {
+  padding-top: 46px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+  padding-bottom: 44px;
 }
 
 .hero-name {
@@ -1036,8 +1054,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   flex-direction: column;
   gap: 8px;
   cursor: pointer;
+  transform-origin: 50% 14px;
   box-shadow: 4px 5px 0 rgba(30, 35, 40, 0.14);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: box-shadow 0.22s ease;
+  will-change: transform;
 }
 
 .tilt-left { transform: rotate(-1.3deg); }

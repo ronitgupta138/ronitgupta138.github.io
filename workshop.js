@@ -3,7 +3,7 @@
   const htmlEl = document.documentElement;
 
   // ----------------------------------------------------------
-  // 1. Seeded PRNG & Hand-Drawn SVG Borders / Shelves
+  // 1. Seeded PRNG & Draw-on-Scroll Hand-Drawn SVG Borders
   // ----------------------------------------------------------
   function mulberry32(seed) {
     let a = seed >>> 0;
@@ -72,12 +72,41 @@
     path.setAttribute("d", d);
     svg.appendChild(path);
     el.appendChild(svg);
+
+    if (!reducedMotion && !el.dataset.sketchDrawn) {
+      const len = path.getTotalLength ? path.getTotalLength() : (w + h) * 2;
+      path.style.strokeDasharray = `${len}`;
+      path.style.strokeDashoffset = `${len}`;
+    }
+  }
+
+  let sketchObserver = null;
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    sketchObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.dataset.sketchDrawn = "1";
+            const p = entry.target.querySelector(":scope > .sketch-svg-frame path");
+            if (p) p.style.strokeDashoffset = "0";
+            sketchObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
   }
 
   function drawAllSketches() {
-    document.querySelectorAll("[data-sketch]").forEach(renderSketch);
+    document.querySelectorAll("[data-sketch]").forEach((el) => {
+      renderSketch(el);
+      if (sketchObserver && !el.dataset.sketchDrawn) {
+        sketchObserver.observe(el);
+      }
+    });
   }
 
+  let resizeTimer = null;
   window.addEventListener("load", drawAllSketches);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(drawAllSketches);
@@ -89,7 +118,6 @@
     });
     document.querySelectorAll("[data-sketch]").forEach((el) => ro.observe(el));
   }
-  let resizeTimer = null;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(drawAllSketches, 140);
@@ -97,12 +125,11 @@
   drawAllSketches();
 
   // ----------------------------------------------------------
-  // 2. Living Desk Buddy (Cat | Pup | Frog | Bunny | Owl)
+  // 2. Living Desk Buddy + Real Gravity Bounce Physics
   // ----------------------------------------------------------
   const buddyBtn = document.getElementById("deskBuddy");
   const buddySvg = document.getElementById("buddySvg");
   const buddyBubble = document.getElementById("buddyBubble");
-  let currentCreature = "cat";
   const quips = ["poke me!", "ships @ 100%", "zero races!", "CAS verified", "coffee pls"];
   let quipIdx = 0;
 
@@ -145,7 +172,6 @@
 
   function renderBuddy(kind) {
     if (!buddySvg) return;
-    currentCreature = kind;
     const eyeY = kind === "frog" ? 48 : 74;
     const leftX = kind === "frog" ? 62 : 70;
     const rightX = kind === "frog" ? 118 : 110;
@@ -161,11 +187,13 @@
   }
   renderBuddy("cat");
 
+  // Physics state for Desk Buddy (jump + gravity + restitution + squash/stretch)
+  const buddyPhys = { y: 0, vy: 0, sx: 1, sy: 1, vsx: 0, vsy: 0 };
   if (buddyBtn) {
     buddyBtn.addEventListener("click", () => {
-      buddyBtn.classList.remove("bounce");
-      void buddyBtn.offsetWidth;
-      buddyBtn.classList.add("bounce");
+      buddyPhys.vy = -440;
+      buddyPhys.sx = 0.84;
+      buddyPhys.sy = 1.2;
       quipIdx = (quipIdx + 1) % quips.length;
       if (buddyBubble) buddyBubble.textContent = quips[quipIdx];
     });
@@ -204,80 +232,106 @@
   }
 
   // ----------------------------------------------------------
-  // 3. Draggable Elastic Hanging Lightbulb
+  // 3. Real Pendulum + Cord Stretch Physics on Hanging Lightbulb
   // ----------------------------------------------------------
   const bulbRig = document.getElementById("bulbRig");
   const bulbCord = document.getElementById("bulbCord");
   const bulbHead = document.getElementById("bulbHead");
   const scene = document.getElementById("workbenchScene");
 
+  const bulbPhys = { theta: 0, omega: 0, stretch: 0, vStretch: 0, dragging: false };
+
   if (bulbRig && bulbCord && bulbHead && scene) {
-    let bx = 0;
-    let by = 0;
-    let vx = 0;
-    let vy = 0;
-    let dragging = false;
     let moved = false;
     let startX = 0;
     let startY = 0;
+    let prevX = 0;
+    let prevTime = 0;
+    const cordLen = 108;
 
     bulbRig.addEventListener("pointerdown", (e) => {
-      dragging = true;
+      bulbPhys.dragging = true;
       moved = false;
-      startX = e.clientX;
+      startX = prevX = e.clientX;
       startY = e.clientY;
+      prevTime = performance.now();
       bulbRig.setPointerCapture(e.pointerId);
     });
 
     bulbRig.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 5) moved = true;
-      bx = Math.max(-46, Math.min(46, dx * 0.55));
-      by = Math.max(-18, Math.min(44, dy * 0.55));
-      updateBulb();
+      if (!bulbPhys.dragging) return;
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - prevTime) / 1000);
+      const dxTotal = e.clientX - startX;
+      const dyTotal = e.clientY - startY;
+      if (Math.hypot(dxTotal, dyTotal) > 5) moved = true;
+
+      const targetTheta = Math.max(-0.75, Math.min(0.75, -dxTotal / cordLen));
+      bulbPhys.omega = (targetTheta - bulbPhys.theta) / dt * 0.45;
+      bulbPhys.theta = targetTheta;
+      bulbPhys.stretch = Math.max(-14, Math.min(34, dyTotal * 0.5));
+      prevX = e.clientX;
+      prevTime = now;
     });
 
     bulbRig.addEventListener("pointerup", () => {
-      if (!dragging) return;
-      dragging = false;
+      if (!bulbPhys.dragging) return;
+      bulbPhys.dragging = false;
       if (!moved) {
         scene.classList.toggle("lamp-on");
+        bulbPhys.omega += (Math.random() > 0.5 ? 1 : -1) * 1.4;
       }
     });
-
-    function updateBulb() {
-      const tx = 60 + bx;
-      const ty = 108 + by;
-      bulbHead.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${(-bx * 0.45).toFixed(1)})`);
-      bulbCord.setAttribute("d", `M60,0 Q${(60 + bx * 0.35).toFixed(1)},${(46 + by * 0.4).toFixed(1)} ${tx.toFixed(1)},${(ty - 16).toFixed(1)}`);
-    }
-
-    if (!reducedMotion) {
-      (function springLoop() {
-        if (!dragging && (Math.abs(bx) > 0.1 || Math.abs(by) > 0.1 || Math.abs(vx) > 0.1 || Math.abs(vy) > 0.1)) {
-          vx = (vx + -bx * 0.16) * 0.82;
-          vy = (vy + -by * 0.16) * 0.82;
-          bx += vx;
-          by += vy;
-          updateBulb();
-        }
-        requestAnimationFrame(springLoop);
-      })();
-    }
   }
 
   // ----------------------------------------------------------
-  // 4. Scroll-Driven Horizontal Gallery Walk + Stick Guide
+  // 4. Damped Torsional Pendulum Physics on Wall Plaques
+  // ----------------------------------------------------------
+  const plaqueStates = [...document.querySelectorAll(".plaque-card")].map((el, i) => {
+    const restAngle = el.classList.contains("tilt-left") ? -1.3 : 1.2;
+    const state = { el, restAngle, angle: restAngle, vel: 0, hovered: false };
+    el.addEventListener("mouseenter", (e) => {
+      state.hovered = true;
+      const r = el.getBoundingClientRect();
+      const side = e.clientX - (r.left + r.width / 2);
+      state.vel += (side >= 0 ? 1 : -1) * 18;
+    });
+    el.addEventListener("mouseleave", () => {
+      state.hovered = false;
+      state.vel += (i % 2 === 0 ? -1 : 1) * 8;
+    });
+    return state;
+  });
+
+  // ----------------------------------------------------------
+  // 5. Rubber Duck Gravity Bounce Physics
+  // ----------------------------------------------------------
+  const duckProp = document.getElementById("duckProp");
+  const duckQuack = document.getElementById("duckQuack");
+  const duckPhys = { y: 0, vy: 0 };
+  if (duckProp) {
+    const quacks = ["quack!", "ship it!", "0 bugs!", "tests pass!"];
+    let q = 0;
+    duckProp.addEventListener("click", () => {
+      duckPhys.vy = -340;
+      duckProp.classList.add("quacking");
+      q = (q + 1) % quacks.length;
+      if (duckQuack) duckQuack.textContent = quacks[q];
+      setTimeout(() => duckProp.classList.remove("quacking"), 900);
+    });
+  }
+
+  // ----------------------------------------------------------
+  // 6. Scroll-Driven Gallery Walk + Velocity-Aware Stick Figure
   // ----------------------------------------------------------
   const walkSection = document.getElementById("builds-walk");
   const walkViewport = document.getElementById("walkViewport");
   const walkTrack = document.getElementById("walkTrack");
   const walkGuide = document.getElementById("walkGuide");
+  const walkPhys = { targetX: 0, currentX: 0, targetGuideX: 0, currentGuideX: 0 };
   let walkIdleTimer = null;
 
-  function updateGalleryWalk() {
+  function updateGalleryTarget() {
     if (!walkSection || !walkViewport || !walkTrack) return;
     if (window.innerWidth < 960 || reducedMotion) {
       walkTrack.style.transform = "";
@@ -291,23 +345,121 @@
 
     const progress = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalScrollable));
     const maxShift = Math.max(0, walkTrack.scrollWidth - walkViewport.clientWidth);
-    walkTrack.style.transform = `translateX(${(-progress * maxShift).toFixed(1)}px)`;
+    walkPhys.targetX = -progress * maxShift;
 
     if (walkGuide) {
-      const floorW = walkGuide.parentElement.clientWidth - 70;
-      walkGuide.style.transform = `translateX(${(progress * Math.max(0, floorW)).toFixed(1)}px)`;
-      walkGuide.classList.add("walking");
-      clearTimeout(walkIdleTimer);
-      walkIdleTimer = setTimeout(() => walkGuide.classList.remove("walking"), 160);
+      const floorW = Math.max(0, walkGuide.parentElement.clientWidth - 70);
+      walkPhys.targetGuideX = progress * floorW;
+    }
+
+    // Immediate sync for instant programmatic scrolls
+    if (Math.abs(walkPhys.targetX - walkPhys.currentX) > 350) {
+      walkPhys.currentX = walkPhys.targetX;
+      walkPhys.currentGuideX = walkPhys.targetGuideX;
+      walkTrack.style.transform = `translateX(${walkPhys.currentX.toFixed(1)}px)`;
+      if (walkGuide) walkGuide.style.transform = `translateX(${walkPhys.currentGuideX.toFixed(1)}px)`;
     }
   }
 
-  window.addEventListener("scroll", updateGalleryWalk, { passive: true });
-  window.addEventListener("resize", updateGalleryWalk);
-  updateGalleryWalk();
+  window.addEventListener("scroll", updateGalleryTarget, { passive: true });
+  window.addEventListener("resize", updateGalleryTarget);
+  updateGalleryTarget();
 
   // ----------------------------------------------------------
-  // 5. Custom Paw Cursor & Fading Trail
+  // 7. Unified 60fps Physics Simulation Loop
+  // ----------------------------------------------------------
+  if (!reducedMotion) {
+    let lastT = performance.now();
+    (function physicsTick(now) {
+      const dt = Math.min(0.033, (now - lastT) / 1000);
+      lastT = now;
+
+      // A. Hanging Lightbulb Pendulum + Cord Spring
+      if (bulbCord && bulbHead) {
+        if (!bulbPhys.dragging) {
+          const gravityAccel = -(22.0) * Math.sin(bulbPhys.theta);
+          bulbPhys.omega = (bulbPhys.omega + gravityAccel * dt) * Math.pow(0.28, dt);
+          bulbPhys.theta += bulbPhys.omega * dt;
+
+          const springForce = -140 * bulbPhys.stretch;
+          bulbPhys.vStretch = (bulbPhys.vStretch + springForce * dt) * Math.pow(0.08, dt);
+          bulbPhys.stretch += bulbPhys.vStretch * dt;
+        }
+        const len = 108 + bulbPhys.stretch;
+        const hx = 60 + Math.sin(bulbPhys.theta) * len;
+        const hy = Math.cos(bulbPhys.theta) * len;
+        const deg = (-bulbPhys.theta * 180) / Math.PI;
+        bulbHead.setAttribute("transform", `translate(${hx.toFixed(1)}, ${hy.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+        bulbCord.setAttribute("d", `M60,0 Q${(60 + (hx - 60) * 0.35).toFixed(1)},${(hy * 0.45).toFixed(1)} ${hx.toFixed(1)},${(hy - 16).toFixed(1)}`);
+      }
+
+      // B. Desk Buddy Gravity Bounce + Squash/Stretch
+      if (buddyBtn) {
+        if (buddyPhys.y < 0 || Math.abs(buddyPhys.vy) > 1) {
+          buddyPhys.vy += 1750 * dt;
+          buddyPhys.y += buddyPhys.vy * dt;
+          if (buddyPhys.y >= 0) {
+            buddyPhys.y = 0;
+            if (Math.abs(buddyPhys.vy) > 75) {
+              buddyPhys.vy = -buddyPhys.vy * 0.48;
+              buddyPhys.sx = 1.18;
+              buddyPhys.sy = 0.84;
+            } else {
+              buddyPhys.vy = 0;
+            }
+          }
+        }
+        buddyPhys.vsx = (buddyPhys.vsx + (1 - buddyPhys.sx) * 180 * dt) * Math.pow(0.02, dt);
+        buddyPhys.vsy = (buddyPhys.vsy + (1 - buddyPhys.sy) * 180 * dt) * Math.pow(0.02, dt);
+        buddyPhys.sx += buddyPhys.vsx * dt;
+        buddyPhys.sy += buddyPhys.vsy * dt;
+        buddyBtn.style.transform = `translateY(${buddyPhys.y.toFixed(1)}px) scale(${buddyPhys.sx.toFixed(3)}, ${buddyPhys.sy.toFixed(3)})`;
+      }
+
+      // C. Rubber Duck Gravity Bounce
+      if (duckProp && (duckPhys.y < 0 || Math.abs(duckPhys.vy) > 1)) {
+        duckPhys.vy += 1550 * dt;
+        duckPhys.y += duckPhys.vy * dt;
+        if (duckPhys.y >= 0) {
+          duckPhys.y = 0;
+          duckPhys.vy = Math.abs(duckPhys.vy) > 70 ? -duckPhys.vy * 0.45 : 0;
+        }
+        duckProp.style.transform = `translateY(${duckPhys.y.toFixed(1)}px)`;
+      }
+
+      // D. Plaque Torsional Pendulum
+      for (const p of plaqueStates) {
+        const target = p.hovered ? 0 : p.restAngle;
+        const torque = (target - p.angle) * 110;
+        p.vel = (p.vel + torque * dt) * Math.pow(0.06, dt);
+        p.angle += p.vel * dt;
+        const lift = p.hovered ? -4 : 0;
+        p.el.style.transform = `translateY(${lift}px) rotate(${p.angle.toFixed(2)}deg)`;
+      }
+
+      // E. Smooth Gallery Walk Lerp + Stick-Figure Lean
+      if (walkTrack && window.innerWidth >= 960) {
+        const dx = walkPhys.targetX - walkPhys.currentX;
+        if (Math.abs(dx) > 0.2) {
+          walkPhys.currentX += dx * Math.min(1, dt * 14);
+          walkTrack.style.transform = `translateX(${walkPhys.currentX.toFixed(1)}px)`;
+          if (walkGuide) {
+            walkPhys.currentGuideX += (walkPhys.targetGuideX - walkPhys.currentGuideX) * Math.min(1, dt * 14);
+            const lean = Math.max(-10, Math.min(10, -dx * 0.04));
+            walkGuide.style.transform = `translateX(${walkPhys.currentGuideX.toFixed(1)}px) rotate(${lean.toFixed(1)}deg)`;
+            walkGuide.classList.add("walking");
+            clearTimeout(walkIdleTimer);
+            walkIdleTimer = setTimeout(() => walkGuide.classList.remove("walking"), 150);
+          }
+        }
+      }
+
+      requestAnimationFrame(physicsTick);
+    })(lastT);
+  }
+
+  // ----------------------------------------------------------
+  // 8. Custom Paw Cursor & Fading Trail
   // ----------------------------------------------------------
   const pawCursor = document.getElementById("pawCursor");
   const togglePawBtn = document.getElementById("togglePawBtn");
@@ -357,7 +509,7 @@
   }
 
   // ----------------------------------------------------------
-  // 6. Workshop Customizer Drawer + Duck + Footer Resume Trigger
+  // 9. Workshop Customizer Drawer + Footer Resume Trigger
   // ----------------------------------------------------------
   const toggleCustomize = document.getElementById("toggleCustomize");
   const workshopPanel = document.getElementById("workshopPanel");
@@ -387,21 +539,6 @@
       if (type === "creature") renderBuddy(val);
     });
   });
-
-  const duckProp = document.getElementById("duckProp");
-  const duckQuack = document.getElementById("duckQuack");
-  if (duckProp) {
-    const quacks = ["quack!", "ship it!", "0 bugs!", "tests pass!"];
-    let q = 0;
-    duckProp.addEventListener("click", () => {
-      duckProp.classList.remove("quacking");
-      void duckProp.offsetWidth;
-      duckProp.classList.add("quacking");
-      q = (q + 1) % quacks.length;
-      if (duckQuack) duckQuack.textContent = quacks[q];
-      setTimeout(() => duckProp.classList.remove("quacking"), 900);
-    });
-  }
 
   const openResumeBtnFooter = document.getElementById("openResumeBtnFooter");
   const openResumeBtn = document.getElementById("openResumeBtn");
