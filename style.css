@@ -225,12 +225,40 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   padding: 40px 24px;
 }
 
-#starfield {
+.intro-section.grabbing {
+  cursor: grabbing;
+}
+
+#starfield,
+#hero3d {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+.hero-3d-hint {
+  position: absolute;
+  bottom: 24px;
+  right: 26px;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(219, 231, 243, 0.72);
+  background: rgba(20, 30, 48, 0.55);
+  border: 1px solid rgba(0, 221, 237, 0.25);
+  padding: 5px 10px;
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hero-3d-hint.visible {
+  opacity: 1;
 }
 
 .intro-content {
@@ -496,6 +524,18 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .service-item {
   text-align: center;
+  padding: 24px 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.service-item:hover {
+  border-color: rgba(0, 221, 237, 0.42);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
 }
 
 .service-icon {
@@ -507,6 +547,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   display: grid;
   place-items: center;
   color: var(--cyan-bright);
+  transform: translateZ(24px);
 }
 
 .service-icon svg {
@@ -538,6 +579,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 26px 24px;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform;
+}
+
+.skill-col:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 16px 32px rgba(20, 30, 48, 0.1);
 }
 
 .skill-col h3 {
@@ -546,6 +595,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   color: var(--dark-1);
   border-bottom: 2px solid var(--cyan);
   padding-bottom: 8px;
+  transform: translateZ(16px);
 }
 
 .skill-col ul {
@@ -652,17 +702,39 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 .port-card {
+  position: relative;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.port-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 221, 237, 0.16),
+    transparent 55%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
 }
 
 .port-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(20, 30, 48, 0.12);
+  transform: translateY(-6px);
+  border-color: rgba(0, 183, 199, 0.6);
+  box-shadow: 0 22px 42px rgba(20, 30, 48, 0.16);
+}
+
+.port-card:hover::after {
+  opacity: 1;
 }
 
 .port-thumb {
@@ -671,6 +743,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 14px;
+  transform-style: preserve-3d;
 }
 
 .mini-win {
@@ -680,7 +753,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   border-radius: 4px;
   overflow: hidden;
   text-align: left;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  transform: translateZ(24px);
 }
 
 .mini-bar {
@@ -975,12 +1049,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   flex-direction: column;
   gap: 10px;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
 }
 
 .note-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--cyan);
+  box-shadow: 0 16px 32px rgba(20, 30, 48, 0.1);
 }
 
 .note-meta {
