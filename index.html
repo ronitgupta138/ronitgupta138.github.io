@@ -1,411 +1,561 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="workshop" data-paper="graph" data-wobble="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ronit Gupta | Full-Stack &amp; Backend Software Engineer</title>
+  <title>Ronit Gupta | Workshop — Full-Stack &amp; Backend Software Engineer</title>
   <meta name="description" content="Ronit Gupta — Full-Stack & Backend Software Engineer (Batch 2027). Java 17, Spring Boot 3, TypeScript, Next.js, Node.js, PostgreSQL, Redis. Open-source contributor to Valkey, Ratatui, Lettuce, and Redisson." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ronitgupta138.github.io/" />
-  <meta property="og:title" content="Ronit Gupta | Full-Stack &amp; Backend Software Engineer" />
+  <meta property="og:title" content="Ronit Gupta | Workshop — Full-Stack &amp; Backend Software Engineer" />
   <meta property="og:description" content="Spring Boot 3, TypeScript/Next.js, PostgreSQL, Redis, and 12+ merged upstream OSS PRs (Valkey, Ratatui, Lettuce, Redisson)." />
   <meta property="og:image" content="https://ronitgupta138.github.io/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ronit Gupta | Full-Stack &amp; Backend Software Engineer" />
+  <meta name="twitter:title" content="Ronit Gupta | Workshop — Full-Stack &amp; Backend Software Engineer" />
   <meta name="twitter:description" content="Spring Boot 3, TypeScript/Next.js, PostgreSQL, Redis, and 12+ merged upstream OSS PRs." />
   <meta name="twitter:image" content="https://ronitgupta138.github.io/assets/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="paw-enabled">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <!-- Right-edge Dot Navigation -->
-  <nav id="dot-nav" aria-label="Section navigation">
-    <ul>
-      <li><a href="#intro-section" class="dot-link active" data-label="Intro"><span></span></a></li>
-      <li><a href="#about-section" class="dot-link" data-label="About"><span></span></a></li>
-      <li><a href="#services-section" class="dot-link" data-label="What I Do"><span></span></a></li>
-      <li><a href="#skills-section" class="dot-link" data-label="Skills"><span></span></a></li>
-      <li><a href="#experience-section" class="dot-link" data-label="Experience"><span></span></a></li>
-      <li><a href="#portfolio-section" class="dot-link" data-label="Portfolio"><span></span></a></li>
-      <li><a href="#notes-section" class="dot-link" data-label="Notes"><span></span></a></li>
-      <li><a href="#contact-section" class="dot-link" data-label="Contact"><span></span></a></li>
-    </ul>
-  </nav>
+  <div id="pawCursor" class="paw-cursor" aria-hidden="true"></div>
 
-  <!-- Hamburger Menu Toggle -->
-  <button id="toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-    <span class="bar top"></span>
-    <span class="bar middle"></span>
-    <span class="bar bottom"></span>
-  </button>
-
-  <!-- Full-Screen Overlay Menu -->
-  <div id="overlay" class="overlay" aria-hidden="true">
-    <div class="overlay-logo">RONIT GUPTA</div>
-    <nav class="overlay-menu" aria-label="Overlay navigation">
-      <ul>
-        <li><a href="#intro-section">Intro</a></li>
-        <li><a href="#about-section">About</a></li>
-        <li><a href="#services-section">What I Do</a></li>
-        <li><a href="#skills-section">Skills</a></li>
-        <li><a href="#experience-section">Experience</a></li>
-        <li><a href="#portfolio-section">Portfolio</a></li>
-        <li><a href="#notes-section">Engineering Notes</a></li>
-        <li><a href="#contact-section">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-
-  <!-- 1. INTRO -->
-  <section id="intro-section" class="section intro-section">
-    <canvas id="starfield" aria-hidden="true"></canvas>
-    <canvas id="hero3d" aria-hidden="true"></canvas>
-    <div class="intro-content">
-      <p class="intro-kicker">KOLKATA, INDIA · BATCH 2027</p>
-      <h1>Ronit Gupta</h1>
-      <p class="intro-subtitle"><span id="typedRole">Full-Stack &amp; Backend Software Engineer</span><span class="typed-cursor" aria-hidden="true">|</span></p>
-      <div class="intro-actions">
-        <a href="#about-section" class="btn-cyan">Learn More</a>
-        <button id="openResumeBtn" class="btn-outline-light" type="button">Resumes (4 Tracks)</button>
+  <!-- Paper-Backed Sticky Nav -->
+  <header class="ws-nav">
+    <div class="ws-nav-inner">
+      <a href="#hero-section" class="ws-handle">
+        <span class="ws-dot"></span>
+        <span>ronitgupta138.github.io</span>
+      </a>
+      <nav class="ws-links" aria-label="Primary navigation">
+        <a href="#builds-walk">Builds</a>
+        <a href="#tools-section">Tools</a>
+        <a href="#proof-section">Proof</a>
+        <a href="#about-section">About</a>
+        <a href="#contact-section">Dock</a>
+      </nav>
+      <div class="ws-nav-actions">
+        <button id="openResumeBtn" class="sketch-btn sketch-btn-accent" type="button">Resumes (4)</button>
+        <button id="toggleCustomize" class="sketch-btn" type="button" aria-expanded="false" aria-controls="workshopPanel" title="Customize Workshop">⚙ Bench</button>
       </div>
     </div>
-    <a href="#about-section" class="scroll-down" aria-label="Scroll to About">
-      <span></span>
-    </a>
-    <div class="hero-3d-hint" id="hero3dHint" aria-hidden="true">3D WEBGL · DRAG TO ORBIT</div>
-  </section>
 
-  <!-- 2. ABOUT -->
-  <section id="about-section" class="section light-section">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading">Hey, I’m Ronit.</h2>
-      <div class="crest-badge" aria-hidden="true">R</div>
-      <div class="about-copy">
-        <p>
-          I’m a fourth-year Computer Science &amp; Business Systems undergraduate at
-          <strong>Netaji Subhash Engineering College</strong>, Kolkata, passionate about building
-          reliable backend architectures and fast, clean web applications.
+    <!-- Dynamic Workshop Customizer Drawer -->
+    <div id="workshopPanel" class="ws-panel" hidden>
+      <div class="ws-panel-grid">
+        <div class="ws-ctrl">
+          <label>Palette</label>
+          <div class="ws-pills" data-group="palette">
+            <button type="button" class="ws-pill active" data-val="workshop">Workshop</button>
+            <button type="button" class="ws-pill" data-val="blueprint">Blueprint</button>
+            <button type="button" class="ws-pill" data-val="terracotta">Terracotta</button>
+            <button type="button" class="ws-pill" data-val="sage">Sage</button>
+            <button type="button" class="ws-pill" data-val="plum">Plum</button>
+          </div>
+        </div>
+        <div class="ws-ctrl">
+          <label>Paper</label>
+          <div class="ws-pills" data-group="paper">
+            <button type="button" class="ws-pill active" data-val="graph">Graph</button>
+            <button type="button" class="ws-pill" data-val="ruled">Ruled</button>
+            <button type="button" class="ws-pill" data-val="dotted">Dotted</button>
+            <button type="button" class="ws-pill" data-val="blueprint">Blueprint</button>
+            <button type="button" class="ws-pill" data-val="blank">Blank</button>
+          </div>
+        </div>
+        <div class="ws-ctrl">
+          <label>Desk Buddy</label>
+          <div class="ws-pills" data-group="creature">
+            <button type="button" class="ws-pill active" data-val="cat">Cat</button>
+            <button type="button" class="ws-pill" data-val="pup">Pup</button>
+            <button type="button" class="ws-pill" data-val="frog">Frog</button>
+            <button type="button" class="ws-pill" data-val="bunny">Bunny</button>
+            <button type="button" class="ws-pill" data-val="owl">Owl</button>
+          </div>
+        </div>
+        <div class="ws-ctrl">
+          <label>Line Wobble &amp; Cursor</label>
+          <div class="ws-pills" data-group="wobble">
+            <button type="button" class="ws-pill" data-val="steady">Steady</button>
+            <button type="button" class="ws-pill active" data-val="normal">Normal</button>
+            <button type="button" class="ws-pill" data-val="shaky">Shaky</button>
+            <button type="button" class="ws-pill active" id="togglePawBtn">Paw Trail: On</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO WORKBENCH -->
+  <section id="hero-section" class="ws-hero">
+    <div class="ws-container hero-grid">
+      <div class="hero-copy">
+        <div class="stamp-eyebrow">BATCH 2027 · KOLKATA, IN</div>
+        <h1 class="hero-name">
+          Ronit Gupta
+          <svg class="wavy-underline" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4,11 Q42,3 82,11 T162,10 T242,11 T316,8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </h1>
+        <p class="hero-role">
+          <span id="typedRole">Full-Stack &amp; Backend Software Engineer</span><span class="typed-cursor" aria-hidden="true">|</span>
         </p>
-        <p>
-          From designing 16-endpoint Spring Boot banking APIs with atomic Compare-And-Swap double-spend protection
-          to building Next.js + Redis platforms and high-throughput Java 21 search engines, I care deeply about
-          correctness under concurrency, clean API contracts, and pragmatic developer tooling.
+        <p class="hero-lead">
+          Building atomic Spring Boot banking APIs, Next.js + Redis concurrency systems, Java 21 vector/spatial engines, and shipping upstream PRs to <strong>Valkey</strong>, <strong>Ratatui</strong>, <strong>Lettuce</strong> &amp; <strong>Redisson</strong>.
         </p>
-        <p>
-          Outside of my flagship systems, I actively contribute upstream bug fixes and concurrency improvements
-          to major open-source ecosystems including <strong>Valkey</strong>, <strong>Ratatui</strong>,
-          <strong>Redis/Lettuce</strong>, <strong>Redisson</strong>, and <strong>Linux Mint</strong>.
-        </p>
+        <div class="hero-actions">
+          <a href="#builds-walk" class="sketch-btn sketch-btn-accent">Walk the Builds →</a>
+          <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="sketch-btn">Backend PDF ↗</a>
+          <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener" class="sketch-btn">GitHub ↗</a>
+        </div>
       </div>
-      <div class="about-cta">
-        <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener" class="btn-dark">Backend Resume ↗</a>
-        <a href="assets/Ronit_Gupta_Web_Developer_Resume.pdf" target="_blank" rel="noopener" class="btn-outline-dark">Full-Stack Resume ↗</a>
+
+      <!-- Interactive Workbench Scene -->
+      <div class="workbench-scene" id="workbenchScene" data-sketch="box" data-seed="101">
+        <!-- Draggable Elastic Hanging Lightbulb -->
+        <div class="bulb-rig" id="bulbRig" title="Drag me! Click to toggle lamp">
+          <svg class="bulb-svg" viewBox="0 0 120 170" aria-hidden="true">
+            <path id="bulbCord" d="M60,0 Q60,45 60,92" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <g id="bulbHead" transform="translate(60, 108)">
+              <circle class="bulb-halo" cx="0" cy="8" r="34" />
+              <rect x="-8" y="-16" width="16" height="10" rx="2" fill="#9ca3af" stroke="currentColor" stroke-width="2" />
+              <path d="M-15,0 C-15,-12 15,-12 15,0 C15,10 9,15 8,22 L-8,22 C-9,15 -15,10 -15,0 Z" class="bulb-glass" stroke="currentColor" stroke-width="2.2" />
+              <path d="M-5,4 L-2,-2 L2,3 L5,-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+          </svg>
+          <span class="prop-tag">pull bulb!</span>
+        </div>
+
+        <!-- Living Desk Buddy (Cat / Pup / Frog / Bunny / Owl) -->
+        <button type="button" class="desk-buddy" id="deskBuddy" aria-label="Poke the desk buddy">
+          <svg id="buddySvg" viewBox="0 0 180 160" aria-hidden="true"></svg>
+          <span class="buddy-bubble" id="buddyBubble">poke me!</span>
+        </button>
+
+        <!-- Steaming Coffee Mug -->
+        <div class="mug-prop" title="Fueled by filter coffee &amp; JUnit 5">
+          <svg viewBox="0 0 90 95" aria-hidden="true">
+            <path class="steam s1" d="M30,28 Q24,18 32,8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path class="steam s2" d="M46,26 Q52,15 44,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M20,36 L62,36 L58,78 Q57,84 41,84 Q25,84 24,78 Z" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M62,44 C76,44 76,66 60,66" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <text x="41" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor">JAVA</text>
+          </svg>
+        </div>
+
+        <!-- Bench Surface Line -->
+        <div class="bench-floor"></div>
+      </div>
+    </div>
+
+    <!-- Keyword Ticker -->
+    <div class="ws-ticker" aria-hidden="true">
+      <div class="ws-ticker-track">
+        <span>JAVA 17 / 21 LOOM</span><span>★</span>
+        <span>SPRING BOOT 3</span><span>★</span>
+        <span>TYPESCRIPT &amp; NEXT.JS 14</span><span>★</span>
+        <span>POSTGRESQL 16</span><span>★</span>
+        <span>REDIS LUA LOCKS</span><span>★</span>
+        <span>RUST · RATATUI OSS</span><span>★</span>
+        <span>VALKEY · LETTUCE · REDISSON</span><span>★</span>
+        <span>DOCKER &amp; GITHUB ACTIONS</span><span>★</span>
+        <span>JAVA 17 / 21 LOOM</span><span>★</span>
+        <span>SPRING BOOT 3</span><span>★</span>
+        <span>TYPESCRIPT &amp; NEXT.JS 14</span><span>★</span>
+        <span>POSTGRESQL 16</span><span>★</span>
+        <span>REDIS LUA LOCKS</span><span>★</span>
+        <span>RUST · RATATUI OSS</span><span>★</span>
+        <span>VALKEY · LETTUCE · REDISSON</span><span>★</span>
+        <span>DOCKER &amp; GITHUB ACTIONS</span><span>★</span>
       </div>
     </div>
   </section>
 
-  <!-- 3. WHAT I DO -->
-  <section id="services-section" class="section dark-band">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading white">What I Do</h2>
-      <div class="services-grid">
-        <div class="service-item">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-          </div>
-          <h3>Backend &amp; FinTech APIs</h3>
-          <p>Designing stateless JWT-secured REST services with Java 17, Spring Boot 3, PostgreSQL 16, and atomic transaction safety.</p>
+  <!-- 2. SCROLL-DRIVEN GALLERY WALK: BUILDS (Crates + Blueprints + Diploma) -->
+  <section id="builds-walk" class="ws-walk-section">
+    <div class="ws-walk-sticky">
+      <div class="ws-container walk-header">
+        <div>
+          <span class="section-stamp">01 · GALLERY WALK</span>
+          <h2 class="ws-heading">Builds, Blueprints &amp; Credentials</h2>
         </div>
-
-        <div class="service-item">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>Full-Stack Web Systems</h3>
-          <p>Building responsive, accessible interfaces in TypeScript, React, and Next.js 14 backed by Node.js, Express, and Redis mutexes.</p>
-        </div>
-
-        <div class="service-item">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <h3>High-Throughput Data Engines</h3>
-          <p>Engineering in-memory HNSW vector search (16,900+ QPS) and 2D KD-Tree spatial engines (38,400+ QPS) in Java 21 Loom.</p>
-        </div>
-
-        <div class="service-item">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
-          </div>
-          <h3>Open Source Engineering</h3>
-          <p>Shipping 12+ merged upstream PRs across Rust, C, and Java infrastructure repositories including Ratatui, Valkey, Lettuce, and Redisson.</p>
-        </div>
+        <p class="walk-hint">Scroll to walk the bench · Click any crate to inspect architecture</p>
       </div>
-    </div>
-  </section>
 
-  <!-- 4. SKILLS -->
-  <section id="skills-section" class="section gray-section">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-col">
-          <h3>Languages</h3>
-          <ul>
-            <li>Java (17 / 21 LTS)</li>
-            <li>TypeScript &amp; JavaScript (ES6+)</li>
-            <li>SQL (PostgreSQL)</li>
-            <li>Python</li>
-            <li>C &amp; Rust (OSS)</li>
-            <li>HTML5 &amp; CSS3</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Frameworks &amp; Web</h3>
-          <ul>
-            <li>Spring Boot 3 &amp; Spring Security 6</li>
-            <li>Spring Data JPA / Hibernate</li>
-            <li>Next.js 14 &amp; React</li>
-            <li>Node.js &amp; Express.js</li>
-            <li>RESTful API Design</li>
-            <li>JUnit 5 Testing</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Data, Cloud &amp; Tools</h3>
-          <ul>
-            <li>PostgreSQL 16 (Indexing, JPQL)</li>
-            <li>Redis (Distributed Locks, Lua)</li>
-            <li>Docker (Multi-Stage Builds)</li>
-            <li>GitHub Actions CI/CD</li>
-            <li>Git, Maven &amp; Postman</li>
-            <li>Linux Systems &amp; Bash</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. EXPERIENCE / TIMELINE -->
-  <section id="experience-section" class="section light-section">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading">Experience &amp; Milestones</h2>
-      <div class="timeline">
-        <div class="timeline-block">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2025 – Present</span>
-            <h3>Open-Source Contributor</h3>
-            <p class="company">Ratatui · Valkey · Redis/Lettuce · Redisson · Linux Mint</p>
-            <p>Authored <span id="ossCount">12+</span> merged PRs across Rust, C, Java, and CSS—fixing buffer bounds guards (<code>set_stringn</code>), Netty <code>ByteBuffer</code> error propagation, and <code>RTransaction</code> validation.</p>
-            <div class="pr-pills">
-              <a href="https://github.com/ratatui/ratatui/pull/2851" target="_blank" rel="noopener">ratatui #2851 ↗</a>
-              <a href="https://github.com/ratatui/ratatui/pull/2850" target="_blank" rel="noopener">ratatui #2850 ↗</a>
-              <a href="https://github.com/valkey-io/valkey/pull/4942" target="_blank" rel="noopener">valkey #4942 ↗</a>
-              <a href="https://github.com/redis/lettuce/pull/3963" target="_blank" rel="noopener">lettuce #3963 ↗</a>
-              <a href="https://github.com/redisson/redisson/pull/7392" target="_blank" rel="noopener">redisson #7392 ↗</a>
-              <a href="https://github.com/linuxmint/nemo/pull/3859" target="_blank" rel="noopener">nemo #3859 ↗</a>
+      <!-- Parallax Wall Pegs & Annotations -->
+      <div class="walk-viewport" id="walkViewport">
+        <div class="walk-track" id="walkTrack">
+          <!-- CRATE 1: FinFlow-Core -->
+          <article class="crate-card port-card" data-project="finflow" data-sketch="box" data-seed="201" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #01</span>
+              <span class="live-badge" data-health="https://finflow-core.onrender.com/api/health">Checking</span>
             </div>
-          </div>
-        </div>
-
-        <div class="timeline-block">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">May 2026 – Present</span>
-            <h3>Full-Stack &amp; Backend Systems Builder</h3>
-            <p class="company">FinFlow-Core · Dine Luxe · Vectra-Core</p>
-            <p>Architected and deployed live Spring Boot + PostgreSQL banking APIs and Next.js + Redis reservation platforms with automated CI/CD and distributed lock safety.</p>
-          </div>
-        </div>
-
-        <div class="timeline-block">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Aug 2023 – Jun 2027</span>
-            <h3>B.Tech, Computer Science &amp; Business Systems</h3>
-            <p class="company">Netaji Subhash Engineering College (NSEC), Kolkata</p>
-            <p>CGPA: 7.25 / 10.0 · Coursework in Data Structures, Algorithms, OOP, DBMS, Operating Systems, and Computer Networks.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. PORTFOLIO -->
-  <section id="portfolio-section" class="section gray-section">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading">What I’ve Built</h2>
-      <p class="section-sub">Click any project to inspect architecture, benchmarks, and live links.</p>
-
-      <div class="portfolio-grid">
-        <article class="port-card" data-project="finflow" tabindex="0" role="button">
-          <div class="port-thumb thumb-navy">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>POST /api/transfers</span></div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">200 OK</span> · CAS ver=12→13<br/>
-                AES-256-GCM + RSA-OAEP<br/>
+                <span class="ok">200 OK</span> · CAS ver=12→13<br />
+                AES-256-GCM + RSA-OAEP<br />
                 33 JUnit 5 Tests · <span data-stars="FinFlow-Core">30★</span>
               </div>
             </div>
-          </div>
-          <div class="port-info">
-            <div class="port-title-row">
-              <h3>FinFlow-Core</h3>
-              <span class="live-badge" data-health="https://finflow-core.onrender.com/api/health">Checking</span>
+            <h3>FinFlow-Core</h3>
+            <p>16-endpoint Spring Boot 3 banking REST API with JWT &amp; atomic CAS double-spend protection.</p>
+            <div class="tape-row">
+              <span class="tape">Java 17</span>
+              <span class="tape">Spring Boot 3</span>
+              <span class="tape">PostgreSQL</span>
             </div>
-            <p>16-endpoint banking REST API with JWT, atomic CAS &amp; 33 JUnit 5 tests.</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="port-card" data-project="dineluxe" tabindex="0" role="button">
-          <div class="port-thumb thumb-teal">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>dine-luxe.vercel.app</span></div>
+          <!-- CRATE 2: Dine Luxe -->
+          <article class="crate-card port-card" data-project="dineluxe" data-sketch="box" data-seed="202" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #02</span>
+              <span class="live-badge" data-health="https://dine-luxe.vercel.app">Checking</span>
+            </div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">SET NX EX 10</span> · Table #7<br/>
-                Lua Release · 0 Races<br/>
+                <span class="ok">SET NX EX 10</span> · Table #7<br />
+                Lua Release · 0 Races<br />
                 Next.js 14 + Express · <span data-stars="Dine-Luxe">4★</span>
               </div>
             </div>
-          </div>
-          <div class="port-info">
-            <div class="port-title-row">
-              <h3>Dine Luxe</h3>
-              <span class="live-badge" data-health="https://dine-luxe.vercel.app">Checking</span>
+            <h3>Dine Luxe</h3>
+            <p>Full-stack restaurant OS with Redis distributed mutex &amp; atomic Lua token release.</p>
+            <div class="tape-row">
+              <span class="tape">Next.js 14</span>
+              <span class="tape">TypeScript</span>
+              <span class="tape">Redis Lua</span>
             </div>
-            <p>Full-stack restaurant OS with Redis distributed mutex &amp; Lua release.</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="port-card" data-project="vectra" tabindex="0" role="button">
-          <div class="port-thumb thumb-slate">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>HNSW + SQ8 · Loom</span></div>
+          <!-- BLUEPRINT 1: Open Source Experience -->
+          <article class="blueprint-card" data-sketch="box" data-seed="203">
+            <div class="bp-header">
+              <span>BLUEPRINT · DWG-01</span>
+              <span>2025 – PRESENT</span>
+            </div>
+            <h3>Open-Source Contributor</h3>
+            <p class="bp-org">Ratatui · Valkey · Redis/Lettuce · Redisson · Linux Mint</p>
+            <p>Authored <strong id="ossCount">12+</strong> merged upstream PRs across Rust, C, Java &amp; CSS—fixing buffer bounds guards, Netty <code>ByteBuffer</code> propagation &amp; transaction checks.</p>
+            <div class="pr-pills">
+              <a href="https://github.com/ratatui/ratatui/pull/2851" target="_blank" rel="noopener">ratatui #2851 ↗</a>
+              <a href="https://github.com/valkey-io/valkey/pull/4942" target="_blank" rel="noopener">valkey #4942 ↗</a>
+              <a href="https://github.com/redis/lettuce/pull/3963" target="_blank" rel="noopener">lettuce #3963 ↗</a>
+              <a href="https://github.com/redisson/redisson/pull/7392" target="_blank" rel="noopener">redisson #7392 ↗</a>
+            </div>
+          </article>
+
+          <!-- CRATE 3: Vectra-Core -->
+          <article class="crate-card port-card" data-project="vectra" data-sketch="box" data-seed="204" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #03</span>
+              <span class="crate-stars" data-stars="Vectra-Core">65★</span>
+            </div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">16,900+ QPS</span> · KNN&lt;1ms<br/>
-                4x float32→int8 SQ8<br/>
-                Java 21 Virtual Threads · <span data-stars="Vectra-Core">65★</span>
+                <span class="ok">16,900+ QPS</span> · KNN&lt;1ms<br />
+                4x float32→int8 SQ8<br />
+                Java 21 Virtual Threads
               </div>
             </div>
-          </div>
-          <div class="port-info">
             <h3>Vectra-Core</h3>
-            <p>In-memory ANN vector search engine sustaining 16,900+ QPS.</p>
-          </div>
-        </article>
+            <p>In-memory ANN vector search engine with HNSW graph &amp; SQ8 quantization at 16,900+ QPS.</p>
+            <div class="tape-row">
+              <span class="tape">Java 21 Loom</span>
+              <span class="tape">HNSW</span>
+              <span class="tape">SQ8</span>
+            </div>
+          </article>
 
-        <article class="port-card" data-project="bharat" tabindex="0" role="button">
-          <div class="port-thumb thumb-indigo">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>2D KD-Tree Index</span></div>
+          <!-- CRATE 4: Bharat-Spatial-Engine -->
+          <article class="crate-card port-card" data-project="bharat" data-sketch="box" data-seed="205" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #04</span>
+              <span class="crate-stars" data-stars="Bharat-Spatial-Engine">63★</span>
+            </div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">38,400+ QPS</span> · 650k Nodes<br/>
-                Flat Primitive Arrays<br/>
-                Java 21 Loom · <span data-stars="Bharat-Spatial-Engine">63★</span>
+                <span class="ok">38,400+ QPS</span> · 650k Nodes<br />
+                Flat Primitive Arrays<br />
+                2D KD-Tree Spatial Index
               </div>
             </div>
-          </div>
-          <div class="port-info">
             <h3>Bharat-Spatial-Engine</h3>
-            <p>Geospatial proximity engine over 650k+ settlements at 38,400+ QPS.</p>
-          </div>
-        </article>
+            <p>Geospatial proximity engine indexing 650,000+ Indian settlements at 38,400+ QPS.</p>
+            <div class="tape-row">
+              <span class="tape">Java 21</span>
+              <span class="tape">2D KD-Tree</span>
+              <span class="tape">Benchmarks</span>
+            </div>
+          </article>
 
-        <article class="port-card" data-project="aero" tabindex="0" role="button">
-          <div class="port-thumb thumb-crimson">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>aero-linux // zRAM</span></div>
+          <!-- CRATE 5: Aero Linux OS -->
+          <article class="crate-card port-card" data-project="aero" data-sketch="box" data-seed="206" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #05</span>
+              <span class="crate-stars" data-stars="Aero-Linux">76★</span>
+            </div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">IDLE &lt;350MB</span> · ZSTD<br/>
-                Native GTK3 Apps<br/>
-                1-Click Local LLMs · <span data-stars="Aero-Linux">76★</span>
+                <span class="ok">IDLE &lt;350MB</span> · ZSTD<br />
+                Native GTK3 Utilities<br />
+                1-Click Local LLMs
               </div>
             </div>
-          </div>
-          <div class="port-info">
             <h3>Aero Linux OS</h3>
-            <p>Lean developer Linux distro with sub-350MB idle RAM &amp; local LLMs.</p>
-          </div>
-        </article>
+            <p>Ultra-lean AI &amp; developer Linux distro with sub-350MB idle RAM, zRAM ZSTD &amp; GTK3 apps.</p>
+            <div class="tape-row">
+              <span class="tape">Python</span>
+              <span class="tape">GTK3</span>
+              <span class="tape">Linux / zRAM</span>
+            </div>
+          </article>
 
-        <article class="port-card" data-project="mindpulse" tabindex="0" role="button">
-          <div class="port-thumb thumb-ocean">
-            <div class="mini-win">
-              <div class="mini-bar"><i></i><i></i><i></i><span>MindPulse Guardrail</span></div>
+          <!-- CRATE 6: MindPulse -->
+          <article class="crate-card port-card" data-project="mindpulse" data-sketch="box" data-seed="207" tabindex="0" role="button">
+            <div class="crate-lid">
+              <span class="crate-id">CRATE #06</span>
+              <span class="crate-stars">RAG</span>
+            </div>
+            <div class="crate-thumb">
               <div class="mini-code">
-                <span class="ok">RISK GATE &lt;20ms</span><br/>
-                Hybrid CBT-RAG + Hinglish<br/>
+                <span class="ok">RISK GATE &lt;20ms</span><br />
+                Hybrid CBT-RAG + Hinglish<br />
                 PostgreSQL Mood Trends
               </div>
             </div>
-          </div>
-          <div class="port-info">
             <h3>MindPulse</h3>
-            <p>AI mental health companion with hybrid CBT-RAG &amp; crisis guardrails.</p>
+            <p>AI student mental health companion with hybrid CBT-RAG, Hinglish support &amp; crisis guardrails.</p>
+            <div class="tape-row">
+              <span class="tape">Hybrid RAG</span>
+              <span class="tape">FastAPI</span>
+              <span class="tape">PostgreSQL</span>
+            </div>
+          </article>
+
+          <!-- DIPLOMA: Education -->
+          <article class="diploma-card" data-sketch="box" data-seed="208">
+            <div class="diploma-seal" aria-hidden="true">★</div>
+            <span class="diploma-kicker">DEGREE CREDENTIAL · 2023 – 2027</span>
+            <h3>B.Tech, Computer Science &amp; Business Systems</h3>
+            <p class="diploma-school">Netaji Subhash Engineering College (NSEC), Kolkata</p>
+            <p>CGPA: <strong>7.25 / 10.0</strong> · Core coursework in Data Structures, Algorithms, OOP, DBMS, Operating Systems &amp; Computer Networks.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Floor Line + Stick-Figure Walk Companion -->
+      <div class="walk-floor">
+        <div class="walker" id="walkGuide" aria-hidden="true">
+          <svg viewBox="0 0 44 62">
+            <circle cx="22" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <line x1="22" y1="16" x2="22" y2="36" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path class="arm-l" d="M22,22 L12,30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path class="arm-r" d="M22,22 L33,18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path class="leg-l" d="M22,36 L14,54" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path class="leg-r" d="M22,36 L30,54" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TOOLS ON WOBBLY SHELVES (Masking Tape Skills + Duck) -->
+  <section id="tools-section" class="ws-section">
+    <div class="ws-container">
+      <div class="section-head-row">
+        <div>
+          <span class="section-stamp">02 · TOOL SHELVES</span>
+          <h2 class="ws-heading">Tools &amp; Stack on the Bench</h2>
+        </div>
+        <button type="button" class="duck-prop" id="duckProp" title="Rubber duck debugging partner">
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M16,38 C10,38 8,28 16,24 C18,14 28,10 36,14 C42,16 44,22 42,26 C48,26 54,28 54,34 C54,42 44,46 30,46 C20,46 16,42 16,38 Z" fill="#facc15" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M12,24 L4,22 L11,28 Z" fill="#f97316" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="24" cy="20" r="2" fill="currentColor" />
+          </svg>
+          <span class="duck-quack" id="duckQuack">quack!</span>
+        </button>
+      </div>
+
+      <div class="shelves-stack">
+        <div class="shelf-group">
+          <h3 class="shelf-label">Languages</h3>
+          <div class="tape-shelf">
+            <span class="skill-tape r-n2">Java 17 / 21 LTS</span>
+            <span class="skill-tape r-p1">TypeScript</span>
+            <span class="skill-tape r-n1">JavaScript (ES6+)</span>
+            <span class="skill-tape r-p2">SQL (PostgreSQL)</span>
+            <span class="skill-tape r-n1">Python</span>
+            <span class="skill-tape r-p1">Rust (OSS)</span>
+            <span class="skill-tape r-n2">C (OSS)</span>
+            <span class="skill-tape r-p2">HTML5 &amp; CSS3</span>
           </div>
-        </article>
+          <div class="wobbly-shelf" data-sketch="line" data-seed="301"></div>
+        </div>
+
+        <div class="shelf-group">
+          <h3 class="shelf-label">Frameworks &amp; Web</h3>
+          <div class="tape-shelf">
+            <span class="skill-tape r-p1">Spring Boot 3</span>
+            <span class="skill-tape r-n2">Spring Security 6</span>
+            <span class="skill-tape r-p2">Spring Data JPA</span>
+            <span class="skill-tape r-n1">Next.js 14</span>
+            <span class="skill-tape r-p1">React</span>
+            <span class="skill-tape r-n2">Node.js &amp; Express</span>
+            <span class="skill-tape r-p2">RESTful APIs</span>
+            <span class="skill-tape r-n1">JUnit 5</span>
+          </div>
+          <div class="wobbly-shelf" data-sketch="line" data-seed="302"></div>
+        </div>
+
+        <div class="shelf-group">
+          <h3 class="shelf-label">Data, Cloud &amp; Systems</h3>
+          <div class="tape-shelf">
+            <span class="skill-tape r-n1">PostgreSQL 16</span>
+            <span class="skill-tape r-p2">Redis + Lua</span>
+            <span class="skill-tape r-n2">Docker</span>
+            <span class="skill-tape r-p1">GitHub Actions CI/CD</span>
+            <span class="skill-tape r-n1">Git &amp; Maven</span>
+            <span class="skill-tape r-p2">Linux &amp; Bash</span>
+          </div>
+          <div class="wobbly-shelf" data-sketch="line" data-seed="303"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. ENGINEERING NOTES -->
-  <section id="notes-section" class="section light-section">
-    <div class="section-wrapper fade-in">
-      <h2 class="section-heading">Engineering Notes</h2>
-      <p class="section-sub">Short technical writeups on concurrency, database invariants, and upstream OSS fixes.</p>
-      <div class="notes-grid">
-        <article class="note-card" data-note="cas" tabindex="0" role="button">
-          <span class="note-meta">SPRING BOOT · POSTGRESQL</span>
+  <!-- 4. PROOF IT WORKS (Crooked Wall Plaques: OSS + Engineering Notes) -->
+  <section id="proof-section" class="ws-section ws-alt">
+    <div class="ws-container">
+      <span class="section-stamp">03 · WALL OF PROOF</span>
+      <h2 class="ws-heading">Plaques &amp; Engineering Notes</h2>
+      <p class="ws-sub">Slightly crooked on the wall—hover to straighten, click notes to read the technical writeup.</p>
+
+      <div class="plaques-grid">
+        <article class="plaque-card tilt-left note-card" data-note="cas" data-sketch="box" data-seed="401" tabindex="0" role="button">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">SPRING BOOT · POSTGRESQL</span>
           <h3>Preventing Double-Spends with Atomic CAS</h3>
-          <p>Why read-modify-write balance checks fail under concurrent transfers, and how optimistic versioned updates guarantee zero lost updates.</p>
-          <span class="note-read">Read note →</span>
+          <p>Why read-modify-write fails under concurrent transfers and how versioned SQL CAS guarantees zero lost updates.</p>
+          <span class="plaque-cta">Read note →</span>
         </article>
-        <article class="note-card" data-note="lua" tabindex="0" role="button">
-          <span class="note-meta">REDIS · DISTRIBUTED LOCKS</span>
+
+        <article class="plaque-card tilt-right note-card" data-note="lua" data-sketch="box" data-seed="402" tabindex="0" role="button">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">REDIS · DISTRIBUTED LOCKS</span>
           <h3>Safe Lock Release with SET NX EX &amp; Lua</h3>
-          <p>Why plain <code>DEL</code> after a slow request can evict another worker’s lock, and how an atomic Lua token check prevents race corruption.</p>
-          <span class="note-read">Read note →</span>
+          <p>Why plain <code>DEL</code> evicts another worker’s lock after a stall, and how an atomic Lua token check stops races.</p>
+          <span class="plaque-cta">Read note →</span>
         </article>
-        <article class="note-card" data-note="ratatui" tabindex="0" role="button">
-          <span class="note-meta">RUST · UPSTREAM OSS</span>
+
+        <article class="plaque-card tilt-left note-card" data-note="ratatui" data-sketch="box" data-seed="403" tabindex="0" role="button">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">RUST · UPSTREAM OSS</span>
           <h3>Guarding Terminal Buffer Bounds in Ratatui</h3>
-          <p>Notes from fixing out-of-area coordinate panics in <code>set_stringn</code> and clipping table/list widgets across 3 merged PRs.</p>
-          <span class="note-read">Read note →</span>
+          <p>Fixing out-of-area coordinate panics in <code>set_stringn</code> and clipping widgets across 3 merged PRs.</p>
+          <span class="plaque-cta">Read note →</span>
         </article>
+
+        <a class="plaque-card tilt-right" href="https://github.com/valkey-io/valkey/pull/4942" target="_blank" rel="noopener" data-sketch="box" data-seed="404">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">MERGED UPSTREAM · C</span>
+          <h3>Valkey #4942 &amp; Redis/Lettuce #3963</h3>
+          <p>Merged core database &amp; Netty client fixes into production open-source repositories.</p>
+          <span class="plaque-cta">Inspect PR ↗</span>
+        </a>
+
+        <a class="plaque-card tilt-left" href="https://github.com/dl1683/irys-stateful-swarms/pull/53" target="_blank" rel="noopener" data-sketch="box" data-seed="405">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">MERGED UPSTREAM · TYPESCRIPT</span>
+          <h3>Blackboard-MCP Security Hardening #53</h3>
+          <p>Enforced <code>STORE_ROOT</code> path containment and finite confidence guards in <code>irys-stateful-swarms</code>.</p>
+          <span class="plaque-cta">Inspect PR ↗</span>
+        </a>
+
+        <a class="plaque-card tilt-right" href="https://github.com/othorai/othor-ai/pull/403" target="_blank" rel="noopener" data-sketch="box" data-seed="406">
+          <span class="plaque-pin" aria-hidden="true"></span>
+          <span class="plaque-meta">MERGED UPSTREAM · v0.61.18</span>
+          <h3>Othor-AI #403 + Redisson #7392</h3>
+          <p>Shipped merged fixes across distributed Java locking (Redisson) and AI sheet tooling (Othor-AI).</p>
+          <span class="plaque-cta">Inspect PR ↗</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 8. CONTACT -->
-  <section id="contact-section" class="section dark-band contact-band">
-    <div class="section-wrapper fade-in">
-      <div class="paper-plane">✈</div>
-      <h2 class="section-heading white">Get In Touch</h2>
-      <p class="contact-copy">
-        Whether you have an internship, Batch 2027 SDE-1 role, or just want to connect about backend systems and open source, my inbox is always open.
-      </p>
-      <div class="contact-btns">
-        <a href="mailto:ronitgupta138@gmail.com" class="btn-cyan">Say Hello</a>
-        <button id="copyEmailBtn" class="btn-outline-light" type="button">Copy Email</button>
+  <!-- 5. ABOUT (Workshop Q&A Cards) -->
+  <section id="about-section" class="ws-section">
+    <div class="ws-container">
+      <span class="section-stamp">04 · BENCH NOTES</span>
+      <h2 class="ws-heading">Quick Q&amp;A</h2>
+      <div class="qa-grid">
+        <div class="qa-card" data-sketch="box" data-seed="501">
+          <span class="qa-q">Who this?</span>
+          <p><strong>Ronit Gupta</strong> — fourth-year B.Tech CSBS undergraduate at NSEC Kolkata (Class of 2027), building reliable backend services and fast web apps.</p>
+        </div>
+        <div class="qa-card" data-sketch="box" data-seed="502">
+          <span class="qa-q">What purpose?</span>
+          <p>Correctness under concurrency, clean API contracts, and pragmatic developer tooling—from CAS banking transfers to Redis Lua locks and Java 21 search engines.</p>
+        </div>
+        <div class="qa-card" data-sketch="box" data-seed="503">
+          <span class="qa-q">How good?</span>
+          <p>12+ merged upstream PRs across <strong>Valkey</strong>, <strong>Ratatui</strong>, <strong>Lettuce</strong>, <strong>Redisson</strong>, and <strong>Linux Mint</strong>, plus live deployed Spring Boot &amp; Next.js systems.</p>
+        </div>
+        <div class="qa-card" data-sketch="box" data-seed="504">
+          <span class="qa-q">Open for?</span>
+          <p><strong>Software Engineer Internships</strong> &amp; <strong>Batch 2027 SDE-1</strong> roles (Backend, Full-Stack, or AI Systems). Available immediately for remote or onsite teams.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="social-links">
-      <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:ronitgupta138@gmail.com">Email</a>
-      <a href="assets/Ronit_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <!-- 6. FOOTER DOCK (Contact + Crate Pusher Character) -->
+  <footer id="contact-section" class="ws-dock">
+    <div class="ws-container dock-grid">
+      <div class="dock-copy">
+        <span class="section-stamp">05 · LOADING DOCK</span>
+        <h2 class="ws-heading">Let’s Build Something Solid</h2>
+        <p>Have an internship, Batch 2027 SDE-1 opening, or open-source collaboration? Drop a note anytime.</p>
+        <div class="dock-actions">
+          <a href="mailto:ronitgupta138@gmail.com" class="sketch-btn sketch-btn-accent">Say Hello ✉</a>
+          <button id="copyEmailBtn" class="sketch-btn" type="button">Copy Email</button>
+          <button id="openResumeBtnFooter" class="sketch-btn" type="button">4-Track Resumes</button>
+        </div>
+        <div class="dock-socials">
+          <a href="https://github.com/ronitgupta138" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://linkedin.com/in/ronitgupta138" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:ronitgupta138@gmail.com">ronitgupta138@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- Character shoving a labeled crate toward the CTA -->
+      <div class="crate-pusher" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <!-- Floor -->
+          <line x1="8" y1="108" x2="212" y2="108" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Stick figure pushing -->
+          <circle cx="50" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="2.4" />
+          <line x1="53" y1="46" x2="64" y2="78" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="58" y1="58" x2="88" y2="62" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="64" y1="78" x2="46" y2="106" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="64" y1="78" x2="78" y2="106" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Labeled Crate -->
+          <rect x="90" y="46" width="104" height="60" rx="2" fill="var(--tape)" stroke="currentColor" stroke-width="2.5" />
+          <line x1="90" y1="46" x2="194" y2="106" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.45" />
+          <text x="142" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="currentColor">HIRE ME · 2027</text>
+        </svg>
+      </div>
     </div>
-    <a href="#intro-section" class="to-top" aria-label="Back to top">↑</a>
-    <p class="copyright">© 2026 Ronit Gupta · Inspired by Brittany Chiang v2</p>
+    <div class="ws-container dock-bottom">
+      <span>© 2026 Ronit Gupta · Hand-drawn Workshop Edition</span>
+      <a href="#hero-section" class="back-top">↑ Back to Bench</a>
+    </div>
   </footer>
 
   <!-- Project Case-Study Modal -->
@@ -466,11 +616,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Optional: Cloudflare Web Analytics (paste your token from dash.cloudflare.com)
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
-  -->
-
+  <script src="workshop.js"></script>
   <script src="script.js"></script>
-  <script type="module" src="hero3d.js"></script>
 </body>
 </html>
