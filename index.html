@@ -68,16 +68,6 @@
           </div>
         </div>
         <div class="ws-ctrl">
-          <label>Desk Buddy</label>
-          <div class="ws-pills" data-group="creature">
-            <button type="button" class="ws-pill active" data-val="cat">Cat</button>
-            <button type="button" class="ws-pill" data-val="pup">Pup</button>
-            <button type="button" class="ws-pill" data-val="frog">Frog</button>
-            <button type="button" class="ws-pill" data-val="bunny">Bunny</button>
-            <button type="button" class="ws-pill" data-val="owl">Owl</button>
-          </div>
-        </div>
-        <div class="ws-ctrl">
           <label>Line Wobble &amp; Cursor</label>
           <div class="ws-pills" data-group="wobble">
             <button type="button" class="ws-pill" data-val="steady">Steady</button>
@@ -114,41 +104,44 @@
         </div>
       </div>
 
-      <!-- Interactive Workbench Scene -->
-      <div class="workbench-scene" id="workbenchScene" data-sketch="box" data-seed="101">
-        <!-- Draggable Elastic Hanging Lightbulb -->
-        <div class="bulb-rig" id="bulbRig" title="Drag me! Click to toggle lamp">
-          <svg class="bulb-svg" viewBox="0 0 120 170" aria-hidden="true">
-            <path id="bulbCord" d="M60,0 Q60,45 60,92" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-            <g id="bulbHead" transform="translate(60, 108)">
-              <circle class="bulb-halo" cx="0" cy="8" r="34" />
-              <rect x="-8" y="-16" width="16" height="10" rx="2" fill="#9ca3af" stroke="currentColor" stroke-width="2" />
-              <path d="M-15,0 C-15,-12 15,-12 15,0 C15,10 9,15 8,22 L-8,22 C-9,15 -15,10 -15,0 Z" class="bulb-glass" stroke="currentColor" stroke-width="2.2" />
-              <path d="M-5,4 L-2,-2 L2,3 L5,-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </g>
-          </svg>
-          <span class="prop-tag">pull bulb!</span>
+      <!-- ASCII Portrait Frame -->
+      <div class="ascii-portrait-card" id="asciiCard" data-sketch="box" data-seed="101">
+        <div class="ascii-bar">
+          <span>ronit@workshop:~$ cat portrait.ascii</span>
+          <button type="button" class="ascii-copy-btn" id="copyAsciiBtn">Copy</button>
         </div>
-
-        <!-- Living Desk Buddy (Cat / Pup / Frog / Bunny / Owl) -->
-        <button type="button" class="desk-buddy" id="deskBuddy" aria-label="Poke the desk buddy">
-          <svg id="buddySvg" viewBox="0 0 180 160" aria-hidden="true"></svg>
-          <span class="buddy-bubble" id="buddyBubble">poke me!</span>
-        </button>
-
-        <!-- Steaming Coffee Mug -->
-        <div class="mug-prop" title="Fueled by filter coffee &amp; JUnit 5">
-          <svg viewBox="0 0 90 95" aria-hidden="true">
-            <path class="steam s1" d="M30,28 Q24,18 32,8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <path class="steam s2" d="M46,26 Q52,15 44,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <path d="M20,36 L62,36 L58,78 Q57,84 41,84 Q25,84 24,78 Z" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M62,44 C76,44 76,66 60,66" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-            <text x="41" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor">JAVA</text>
-          </svg>
-        </div>
-
-        <!-- Bench Surface Line -->
-        <div class="bench-floor"></div>
+        <pre class="ascii-art" id="asciiArt" aria-label="ASCII portrait of Ronit Gupta">                        .=:;baaaba!ac+_                       
+                     _:25566675445779W95!,                    
+                    ;49W$$$$W##@@@@@@@@@@#5,                  
+                  ,2$W#W$W@@@##W987667$@@@@6_                 
+                 +$@@@@@@$7653210?aa!?15$@##4.                
+                 7@@@W50!bc;;;;::+-=+;a?29@@@3                
+                 9@@801123454a:::c?0010001W@@5                
+                 4@7b56567W$951016$#W999933@@c                
+                 =9?b!003879750a4698742232!$7                 
+                 =!a;;a15$6651+=3697#8551a?4;                 
+                 c?::+=+cbbcb:_,a0a!!!ac;ba01_                
+                 ,0;;c:++:cca!cb0!?b+:+:bab2c                 
+                  c!bbabbc:!$#89@$20!aaa!a00                  
+                  =2!!!!!016W#@@##9650?00?5=                  
+                   =100?5##$766668$@#20223+                   
+                    b84233224666643342357c                    
+                     2#6421038W$6201569#?                     
+                     ,8@#$8889888879@@@7+                     
+                   .2c27#@@@@@@@@@@@@W76;5+                   
+                -c3#9 5448W#@@@@@#W$75W3 9@7!+.               
+           ,;06$@@@@7 +8424566666554482 -W@@@@#83a=           
+      -c?49@@@@@@@@@9  c66333333333561= b@@@@@@@@@@$50c-_     
+ =b16$@@@@@@@@@@@@@@8+$7b!122223320?!4@!?@@@@@@@@@@@@@@@W71c, 
+$@@@@@@@@@@@@@@@@@@@#6431b:;a!!!b+:c?1?7W@@@@@@@@@@@@@@@@@@@@9
+@@@@@@@@@@@@@@@@@@@@@b.-+cb:=:cc::b;+.-3@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@a    .==-::::,_  =7@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@1       ,,._     b@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@7      ._       _5@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@#.    __        +@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@c    _         2@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@4    _        ,#@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@W.  __      _ 2@@@@@@@@@@@@@@@@@@@@@@@@@</pre>
       </div>
     </div>
 

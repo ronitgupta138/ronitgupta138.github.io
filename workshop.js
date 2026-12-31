@@ -125,167 +125,23 @@
   drawAllSketches();
 
   // ----------------------------------------------------------
-  // 2. Living Desk Buddy + Real Gravity Bounce Physics
+  // 2. Copy ASCII Portrait Button
   // ----------------------------------------------------------
-  const buddyBtn = document.getElementById("deskBuddy");
-  const buddySvg = document.getElementById("buddySvg");
-  const buddyBubble = document.getElementById("buddyBubble");
-  const quips = ["poke me!", "ships @ 100%", "zero races!", "CAS verified", "coffee pls"];
-  let quipIdx = 0;
-
-  const creatureShapes = {
-    cat: `
-      <polygon points="48,54 38,20 70,38" fill="var(--tape)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-      <polygon points="132,54 142,20 110,38" fill="var(--tape)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-      <ellipse cx="90" cy="84" rx="52" ry="44" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.8"/>
-      <path d="M26,76 L48,79 M24,88 L48,88 M154,76 L132,79 M156,88 L132,88" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path d="M84,88 L96,88 L90,94 Z" fill="var(--accent)"/>
-      <path d="M82,97 Q90,104 98,97" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    `,
-    pup: `
-      <ellipse cx="42" cy="78" rx="14" ry="28" transform="rotate(14 42 78)" fill="var(--tape)" stroke="currentColor" stroke-width="2.6"/>
-      <ellipse cx="138" cy="78" rx="14" ry="28" transform="rotate(-14 138 78)" fill="var(--tape)" stroke="currentColor" stroke-width="2.6"/>
-      <ellipse cx="90" cy="84" rx="50" ry="44" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.8"/>
-      <ellipse cx="90" cy="89" rx="7" ry="5" fill="currentColor"/>
-      <path d="M80,98 Q90,108 100,98" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    `,
-    frog: `
-      <circle cx="62" cy="48" r="17" fill="#dcfce7" stroke="currentColor" stroke-width="2.6"/>
-      <circle cx="118" cy="48" r="17" fill="#dcfce7" stroke="currentColor" stroke-width="2.6"/>
-      <ellipse cx="90" cy="90" rx="56" ry="38" fill="#dcfce7" stroke="currentColor" stroke-width="2.8"/>
-      <path d="M62,96 Q90,114 118,96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-    `,
-    bunny: `
-      <ellipse cx="66" cy="30" rx="11" ry="26" transform="rotate(-8 66 30)" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.6"/>
-      <ellipse cx="114" cy="30" rx="11" ry="26" transform="rotate(8 114 30)" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.6"/>
-      <ellipse cx="90" cy="88" rx="48" ry="40" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.8"/>
-      <circle cx="90" cy="88" r="4" fill="var(--accent)"/>
-      <path d="M82,96 Q90,103 98,96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    `,
-    owl: `
-      <polygon points="46,48 38,24 66,38" fill="var(--tape)" stroke="currentColor" stroke-width="2.5"/>
-      <polygon points="134,48 142,24 114,38" fill="var(--tape)" stroke="currentColor" stroke-width="2.5"/>
-      <ellipse cx="90" cy="84" rx="50" ry="46" fill="var(--paper-card)" stroke="currentColor" stroke-width="2.8"/>
-      <polygon points="84,84 96,84 90,96" fill="#f97316" stroke="currentColor" stroke-width="2"/>
-    `,
-  };
-
-  function renderBuddy(kind) {
-    if (!buddySvg) return;
-    const eyeY = kind === "frog" ? 48 : 74;
-    const leftX = kind === "frog" ? 62 : 70;
-    const rightX = kind === "frog" ? 118 : 110;
-    buddySvg.innerHTML = `
-      ${creatureShapes[kind] || creatureShapes.cat}
-      <ellipse class="buddy-blush" cx="${leftX - 14}" cy="${eyeY + 14}" rx="8" ry="4.5" fill="rgba(224,90,43,0.35)" opacity="0"/>
-      <ellipse class="buddy-blush" cx="${rightX + 14}" cy="${eyeY + 14}" rx="8" ry="4.5" fill="rgba(224,90,43,0.35)" opacity="0"/>
-      <circle cx="${leftX}" cy="${eyeY}" r="9" fill="#ffffff" stroke="currentColor" stroke-width="2.2"/>
-      <circle cx="${rightX}" cy="${eyeY}" r="9" fill="#ffffff" stroke="currentColor" stroke-width="2.2"/>
-      <circle class="pupil" data-cx="${leftX}" data-cy="${eyeY}" cx="${leftX}" cy="${eyeY}" r="4.2" fill="currentColor"/>
-      <circle class="pupil" data-cx="${rightX}" data-cy="${eyeY}" cx="${rightX}" cy="${eyeY}" r="4.2" fill="currentColor"/>
-    `;
-  }
-  renderBuddy("cat");
-
-  // Physics state for Desk Buddy (jump + gravity + restitution + squash/stretch)
-  const buddyPhys = { y: 0, vy: 0, sx: 1, sy: 1, vsx: 0, vsy: 0 };
-  if (buddyBtn) {
-    buddyBtn.addEventListener("click", () => {
-      buddyPhys.vy = -440;
-      buddyPhys.sx = 0.84;
-      buddyPhys.sy = 1.2;
-      quipIdx = (quipIdx + 1) % quips.length;
-      if (buddyBubble) buddyBubble.textContent = quips[quipIdx];
-    });
-
-    if (!reducedMotion) {
-      window.addEventListener("pointermove", (e) => {
-        if (!buddySvg) return;
-        const rect = buddySvg.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        const angle = Math.atan2(dy, dx);
-        const offset = Math.min(3.5, dist / 45);
-
-        buddySvg.querySelectorAll(".pupil").forEach((p) => {
-          const bx = Number(p.getAttribute("data-cx"));
-          const by = Number(p.getAttribute("data-cy"));
-          p.setAttribute("cx", (bx + Math.cos(angle) * offset).toFixed(2));
-          p.setAttribute("cy", (by + Math.sin(angle) * offset).toFixed(2));
+  const copyAsciiBtn = document.getElementById("copyAsciiBtn");
+  const asciiArt = document.getElementById("asciiArt");
+  if (copyAsciiBtn && asciiArt) {
+    copyAsciiBtn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(asciiArt.textContent).then(() => {
+          copyAsciiBtn.textContent = "Copied ✓";
+          setTimeout(() => { copyAsciiBtn.textContent = "Copy"; }, 1800);
         });
-
-        const blushOpacity = dist < 170 ? "1" : "0";
-        buddySvg.querySelectorAll(".buddy-blush").forEach((b) => b.setAttribute("opacity", blushOpacity));
-      });
-
-      setInterval(() => {
-        if (!buddySvg) return;
-        buddySvg.querySelectorAll(".pupil").forEach((p) => p.setAttribute("r", "0.8"));
-        setTimeout(() => {
-          buddySvg.querySelectorAll(".pupil").forEach((p) => p.setAttribute("r", "4.2"));
-        }, 120);
-      }, 3600);
-    }
-  }
-
-  // ----------------------------------------------------------
-  // 3. Real Pendulum + Cord Stretch Physics on Hanging Lightbulb
-  // ----------------------------------------------------------
-  const bulbRig = document.getElementById("bulbRig");
-  const bulbCord = document.getElementById("bulbCord");
-  const bulbHead = document.getElementById("bulbHead");
-  const scene = document.getElementById("workbenchScene");
-
-  const bulbPhys = { theta: 0, omega: 0, stretch: 0, vStretch: 0, dragging: false };
-
-  if (bulbRig && bulbCord && bulbHead && scene) {
-    let moved = false;
-    let startX = 0;
-    let startY = 0;
-    let prevX = 0;
-    let prevTime = 0;
-    const cordLen = 108;
-
-    bulbRig.addEventListener("pointerdown", (e) => {
-      bulbPhys.dragging = true;
-      moved = false;
-      startX = prevX = e.clientX;
-      startY = e.clientY;
-      prevTime = performance.now();
-      bulbRig.setPointerCapture(e.pointerId);
-    });
-
-    bulbRig.addEventListener("pointermove", (e) => {
-      if (!bulbPhys.dragging) return;
-      const now = performance.now();
-      const dt = Math.max(0.008, (now - prevTime) / 1000);
-      const dxTotal = e.clientX - startX;
-      const dyTotal = e.clientY - startY;
-      if (Math.hypot(dxTotal, dyTotal) > 5) moved = true;
-
-      const targetTheta = Math.max(-0.75, Math.min(0.75, -dxTotal / cordLen));
-      bulbPhys.omega = (targetTheta - bulbPhys.theta) / dt * 0.45;
-      bulbPhys.theta = targetTheta;
-      bulbPhys.stretch = Math.max(-14, Math.min(34, dyTotal * 0.5));
-      prevX = e.clientX;
-      prevTime = now;
-    });
-
-    bulbRig.addEventListener("pointerup", () => {
-      if (!bulbPhys.dragging) return;
-      bulbPhys.dragging = false;
-      if (!moved) {
-        scene.classList.toggle("lamp-on");
-        bulbPhys.omega += (Math.random() > 0.5 ? 1 : -1) * 1.4;
       }
     });
   }
 
   // ----------------------------------------------------------
-  // 4. Damped Torsional Pendulum Physics on Wall Plaques
+  // 3. Damped Torsional Pendulum Physics on Wall Plaques
   // ----------------------------------------------------------
   const plaqueStates = [...document.querySelectorAll(".plaque-card")].map((el, i) => {
     const restAngle = el.classList.contains("tilt-left") ? -1.3 : 1.2;
@@ -304,7 +160,7 @@
   });
 
   // ----------------------------------------------------------
-  // 5. Rubber Duck Gravity Bounce Physics
+  // 4. Rubber Duck Gravity Bounce Physics
   // ----------------------------------------------------------
   const duckProp = document.getElementById("duckProp");
   const duckQuack = document.getElementById("duckQuack");
@@ -322,7 +178,7 @@
   }
 
   // ----------------------------------------------------------
-  // 6. Scroll-Driven Gallery Walk + Velocity-Aware Stick Figure
+  // 5. Scroll-Driven Gallery Walk + Velocity-Aware Stick Figure
   // ----------------------------------------------------------
   const walkSection = document.getElementById("builds-walk");
   const walkViewport = document.getElementById("walkViewport");
@@ -352,7 +208,6 @@
       walkPhys.targetGuideX = progress * floorW;
     }
 
-    // Immediate sync for instant programmatic scrolls
     if (Math.abs(walkPhys.targetX - walkPhys.currentX) > 350) {
       walkPhys.currentX = walkPhys.targetX;
       walkPhys.currentGuideX = walkPhys.targetGuideX;
@@ -366,7 +221,7 @@
   updateGalleryTarget();
 
   // ----------------------------------------------------------
-  // 7. Unified 60fps Physics Simulation Loop
+  // 6. Unified 60fps Physics Simulation Loop
   // ----------------------------------------------------------
   if (!reducedMotion) {
     let lastT = performance.now();
@@ -374,49 +229,7 @@
       const dt = Math.min(0.033, (now - lastT) / 1000);
       lastT = now;
 
-      // A. Hanging Lightbulb Pendulum + Cord Spring
-      if (bulbCord && bulbHead) {
-        if (!bulbPhys.dragging) {
-          const gravityAccel = -(22.0) * Math.sin(bulbPhys.theta);
-          bulbPhys.omega = (bulbPhys.omega + gravityAccel * dt) * Math.pow(0.28, dt);
-          bulbPhys.theta += bulbPhys.omega * dt;
-
-          const springForce = -140 * bulbPhys.stretch;
-          bulbPhys.vStretch = (bulbPhys.vStretch + springForce * dt) * Math.pow(0.08, dt);
-          bulbPhys.stretch += bulbPhys.vStretch * dt;
-        }
-        const len = 108 + bulbPhys.stretch;
-        const hx = 60 + Math.sin(bulbPhys.theta) * len;
-        const hy = Math.cos(bulbPhys.theta) * len;
-        const deg = (-bulbPhys.theta * 180) / Math.PI;
-        bulbHead.setAttribute("transform", `translate(${hx.toFixed(1)}, ${hy.toFixed(1)}) rotate(${deg.toFixed(1)})`);
-        bulbCord.setAttribute("d", `M60,0 Q${(60 + (hx - 60) * 0.35).toFixed(1)},${(hy * 0.45).toFixed(1)} ${hx.toFixed(1)},${(hy - 16).toFixed(1)}`);
-      }
-
-      // B. Desk Buddy Gravity Bounce + Squash/Stretch
-      if (buddyBtn) {
-        if (buddyPhys.y < 0 || Math.abs(buddyPhys.vy) > 1) {
-          buddyPhys.vy += 1750 * dt;
-          buddyPhys.y += buddyPhys.vy * dt;
-          if (buddyPhys.y >= 0) {
-            buddyPhys.y = 0;
-            if (Math.abs(buddyPhys.vy) > 75) {
-              buddyPhys.vy = -buddyPhys.vy * 0.48;
-              buddyPhys.sx = 1.18;
-              buddyPhys.sy = 0.84;
-            } else {
-              buddyPhys.vy = 0;
-            }
-          }
-        }
-        buddyPhys.vsx = (buddyPhys.vsx + (1 - buddyPhys.sx) * 180 * dt) * Math.pow(0.02, dt);
-        buddyPhys.vsy = (buddyPhys.vsy + (1 - buddyPhys.sy) * 180 * dt) * Math.pow(0.02, dt);
-        buddyPhys.sx += buddyPhys.vsx * dt;
-        buddyPhys.sy += buddyPhys.vsy * dt;
-        buddyBtn.style.transform = `translateY(${buddyPhys.y.toFixed(1)}px) scale(${buddyPhys.sx.toFixed(3)}, ${buddyPhys.sy.toFixed(3)})`;
-      }
-
-      // C. Rubber Duck Gravity Bounce
+      // Rubber Duck Gravity Bounce
       if (duckProp && (duckPhys.y < 0 || Math.abs(duckPhys.vy) > 1)) {
         duckPhys.vy += 1550 * dt;
         duckPhys.y += duckPhys.vy * dt;
@@ -427,7 +240,7 @@
         duckProp.style.transform = `translateY(${duckPhys.y.toFixed(1)}px)`;
       }
 
-      // D. Plaque Torsional Pendulum
+      // Plaque Torsional Pendulum
       for (const p of plaqueStates) {
         const target = p.hovered ? 0 : p.restAngle;
         const torque = (target - p.angle) * 110;
@@ -437,7 +250,7 @@
         p.el.style.transform = `translateY(${lift}px) rotate(${p.angle.toFixed(2)}deg)`;
       }
 
-      // E. Smooth Gallery Walk Lerp + Stick-Figure Lean
+      // Smooth Gallery Walk Lerp + Stick-Figure Lean
       if (walkTrack && window.innerWidth >= 960) {
         const dx = walkPhys.targetX - walkPhys.currentX;
         if (Math.abs(dx) > 0.2) {
